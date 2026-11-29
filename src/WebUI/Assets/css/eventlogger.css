@@ -17,7 +17,7 @@
     border: 1px solid var(--wx-border-color);
     border-radius: 0.375rem;
     background-color: var(--wx-tertiary-bg);
-    font-family: var(--bs-font-monospace, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-family: var(--wx-font-monospace, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
     font-size: 0.8125rem;
     line-height: 1.5;
 }
