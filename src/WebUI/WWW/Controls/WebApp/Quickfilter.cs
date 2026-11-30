@@ -93,6 +93,23 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                 }
             ];
 
+            Stage.AddProperty
+            (
+                "FilterScope",
+                "Both bars load the same filter identifiers. Select a filter in each bar and observe that only its own tiles change.",
+                @"new ControlDataQuickfilter(""leftFilters"") { FilterScope = _ => ""games-left"" }
+                    .DataService<MonkeyIslandGamesQuickfilter>();
+                new ControlDataTile(""leftGames"")
+                {
+                    Bind = _ => new Binding().Add(new BindFilter { FilterScope = ""games-left"" })
+                }.DataService<MonkeyIslandGamesTile>();",
+                new ControlPanel("independent-filters",
+                    new ControlDataQuickfilter("leftFilters") { FilterScope = _ => "games-left" }.DataService<MonkeyIslandGamesQuickfilter>(),
+                    new ControlDataTile("leftGames") { Bind = _ => new Binding().Add(new BindFilter { FilterScope = "games-left" }) }.DataService<MonkeyIslandGamesTile>(),
+                    new ControlDataQuickfilter("rightFilters") { FilterScope = _ => "games-right" }.DataService<MonkeyIslandGamesQuickfilter>(),
+                    new ControlDataTile("rightGames") { Bind = _ => new Binding().Add(new BindFilter { FilterScope = "games-right" }) }.DataService<MonkeyIslandGamesTile>())
+            );
+
             Stage.Code = @"
             var quickfilter = new ControlDataQuickfilter(""myQuickfilter"")
                 .DataService<MonkeyIslandGamesQuickfilter>();

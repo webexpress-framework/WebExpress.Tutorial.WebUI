@@ -35,13 +35,14 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
         {
             Stage.AddEvent(Event.ADD_EVENT, Event.REMOVE_EVENT, Event.MOVE_EVENT, Event.UPDATED_EVENT);
 
-            Stage.Description = @"The REST‑backed FormEditor connects the visual form editor to the WebExpress.WebApp REST endpoints. The GET endpoint returns the complete form structure, including all tabs, all form fields and the full field catalog of the class in which the form is embedded. Every change made in the editor, such as adding, removing, renaming or reordering elements, is persisted through a debounced PUT request to the structure endpoint.";
+            Stage.Description = @"The REST‑backed FormEditor connects the visual form editor to the WebExpress.WebApp REST endpoints. The GET endpoint returns the complete form structure, including all tabs, all form fields and the full field catalog of the class in which the form is embedded. Every change made in the editor, such as adding, removing, renaming or reordering elements, is persisted through a debounced PUT request to the structure endpoint. Try renaming a field in the main example. Field labels are locked, while groups and tabs can still be renamed.";
 
             Stage.Control = new ControlDataFormEditor(RandomId.Create())
             {
                 Preview = _ => true,
                 Indent = _ => 18
             }
+                .State(s => s.Set("nonRenamableNodeKinds", new[] { "field" }))
                 .Service("data", svc => svc
                     .Uri(_ => sitemapManager.GetUri<FormEditor>(pageContext).Add(new UriQuery("id", "00000000-0000-0000-0000-000000000001"))));
 
@@ -51,6 +52,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                 Preview = _=> true,
                 Indent = _=> 18
             }
+                .State(s => s.Set(""nonRenamableNodeKinds"", new[] { ""field"" }))
                 .Service(""data"", svc => svc
                     .Uri(_ => sitemapManager.GetUri<FormEditor>(pageContext).Add(new UriQuery(""id"", ""00000000-0000-0000-0000-000000000001""))));";
 
@@ -77,6 +79,10 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
             {
                 DraftServiceFactory = _ => DataServiceDescriptor.DraftData(sitemapManager.GetUri<FormEditorDraft>(pageContext).Add(new UriQuery(""id"", formId)).ToString())
             }
+                .State(s => s.Set(""nodeBadges"", new Dictionary<string, string>
+                {
+                    [""n_ship_name""] = ""Shared field""
+                }))
                 .Service(""data"", svc => svc
                     .Uri(_ => sitemapManager.GetUri<FormEditor>(pageContext).Add(new UriQuery(""id"", formId))));",
                 new ControlDataFormEditor(RandomId.Create())
@@ -84,6 +90,10 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                     DraftServiceFactory = _ => DataServiceDescriptor.DraftData(sitemapManager.GetUri<FormEditorDraft>(pageContext).Add(new UriQuery("id", FormEditor.DraftFormId)).ToString()),
                     Margin = _ => new PropertySpacingMargin(PropertySpacing.Space.None, PropertySpacing.Space.Two)
                 }
+                    .State(s => s.Set("nodeBadges", new System.Collections.Generic.Dictionary<string, string>
+                    {
+                        ["n_ship_name"] = "Shared field"
+                    }))
                     .Service("data", svc => svc
                         .Uri(_ => sitemapManager.GetUri<FormEditor>(pageContext).Add(new UriQuery("id", FormEditor.DraftFormId))))
             );

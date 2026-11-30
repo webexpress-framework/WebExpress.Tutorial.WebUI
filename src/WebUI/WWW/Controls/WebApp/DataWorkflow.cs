@@ -6,6 +6,7 @@ using WebExpress.Tutorial.WebUI.WWW.Api._1_;
 using WebExpress.WebApp.WebControl;
 using WebExpress.WebApp.WebData;
 using WebExpress.WebApp.WebScope;
+using WebExpress.WebApp.WebRestApi;
 using WebExpress.WebCore.WebAttribute;
 using WebExpress.WebCore.WebPage;
 using WebExpress.WebCore.WebSitemap;
@@ -44,8 +45,18 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                 Grid = _ => 20,
                 GridSnap = _ => true
             }
-                .State(s => s.Id("monkeyisland"))
+                .State(s => s.Id("monkeyisland").Set("stateCatalog", new[]
+                {
+                    new RestApiWorkflowState { Id = "todo", Label = "To do" },
+                    new RestApiWorkflowState { Id = "adventure", Label = "Adventure" },
+                    new RestApiWorkflowState { Id = "danger", Label = "Danger" },
+                    new RestApiWorkflowState { Id = "done", Label = "Done" },
+                    new RestApiWorkflowState { Id = "at-sea", Label = "At sea" },
+                    new RestApiWorkflowState { Id = "on-shore", Label = "On shore" }
+                }))
                 .DataService<MonkeyIslandWorkflow>();
+
+            Stage.Description += " Select Add State to pick an unused state from the catalog. Each catalog entry can appear once in the workflow.";
 
             Stage.Code = @"
             new ControlDataWorkflow()
@@ -53,7 +64,11 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                 Grid = _ => 20,
                 GridSnap = _ => true
             }
-                .State(s => s.Id(""monkeyisland""))
+                .State(s => s.Id(""monkeyisland"").Set(""stateCatalog"", new[]
+                {
+                    new RestApiWorkflowState { Id = ""at-sea"", Label = ""At sea"" },
+                    new RestApiWorkflowState { Id = ""on-shore"", Label = ""On shore"" }
+                }))
                 .DataService<MonkeyIslandWorkflow>();";
         }
     }

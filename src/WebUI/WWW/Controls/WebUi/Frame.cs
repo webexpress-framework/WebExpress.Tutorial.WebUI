@@ -59,12 +59,12 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
             Stage.AddProperty
             (
                 "Selector",
-                "The `Selector` property allows you to specify a CSS selector-such as an `id` or `class`-to extract only a specific fragment from the loaded HTML content. This enables precise embedding of partial views rather than full pages.",
-                "Selector = _ => \"#wx-content-main\"",
+                "The `Selector` property allows you to specify a CSS selector-such as an `id` or `class`-to extract only a specific fragment from the loaded HTML content. Use the standard WebApp primary content region to embed the page body without its headline or page actions.",
+                "Selector = _ => \"#wx-content-main-primary\"",
                 new ControlFrame()
                 {
                     Uri = _ => sitemapManager.GetUri<Info>(pageContext.ApplicationContext),
-                    Selector = _ => "#wx-content-main"
+                    Selector = _ => "#wx-content-main-primary"
                 }
             );
         }

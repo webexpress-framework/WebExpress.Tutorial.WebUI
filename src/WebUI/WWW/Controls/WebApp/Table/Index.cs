@@ -80,6 +80,19 @@ The table also exposes a fully implemented column management: dragging a column 
 
             Stage.AddProperty
             (
+                "Selectable",
+                "Enables single row selection. Click a row or use the keyboard to select it. A master detail control can use the selected row to load its detail content.",
+                "Selectable = _ => true",
+                new ControlDataTable("mySelectableTable")
+                {
+                    PageSize = _ => 5,
+                    Selectable = _ => true
+                }
+                    .DataService<MonkeyIslandCharacterTable>()
+            );
+
+            Stage.AddProperty
+            (
                 "MultiSelect",
                 "The `MultiSelect` property lets the user choose rows for a bulk action. A checkbox column chooses single rows, the checkbox in the header chooses every row on screen, and a click with Ctrl (Cmd on a Mac) or Shift adds a row or a range of rows. The controls added with `AddSelectionAction` appear in a bar above the rows while at least one row is chosen; the bar names how many are. Every change of the choice is announced with the selection changed event, which carries the ids of the chosen rows, and the table exposes them as `selection`. A plain click still selects the row as before, since the selected row and the chosen rows are two separate things.",
                 @"
