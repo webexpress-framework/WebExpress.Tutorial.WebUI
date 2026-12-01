@@ -108,7 +108,7 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlSidebar` | Vertical navigation sidebar with collapsible tree items, badges, colors and per-item "..." options menus. |
 | `ControlTab` | Tabbed navigation between panels. |
 | `ControlNavbar` | Top navigation bar. |
-| `ControlQuickfilter` | Inline filter chips - buttons, avatars, dropdowns and multi-selects - for narrowing a result set, plus a chip that creates a new filter. |
+| `ControlQuickbar` | The bar above a table or list: filter chips - buttons, avatars, dropdowns and multi-selects - plus a chip that creates a new filter, and items that sort, group and nest the records. |
 | `ControlSearch` | Search box with suggestions. |
 | `ControlSearchContent` | Search that highlights matches in the page content. |
 | `ControlNavigation` | Grouped navigation menu of links and sections. |
@@ -168,7 +168,7 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlDataSelectionTheme` | Theme picker loaded and persisted via REST. |
 | `ControlDataTag` | Tag surface with live add, remove and suggestions. |
 | `ControlDataTrafficLight` | Traffic light status loaded and persisted via REST. |
-| `ControlDataQuickfilter` | Quickfilter whose definitions come from a service. |
+| `ControlDataQuickbar` | Quickbar whose filter definitions come from a service and whose sort, group and hierarchy items take their options from the endpoint of the records. |
 | `ControlDataWqlPrompt` | WQL query prompt with suggestions and history. |
 | `ControlAdvancedSearch` | Advanced search built on the WQL prompt. |
 | `ControlDataLogin` | Sign-in form that submits credentials via REST. |

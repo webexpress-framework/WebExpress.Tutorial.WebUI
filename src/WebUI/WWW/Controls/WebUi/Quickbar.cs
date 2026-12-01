@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using WebExpress.Tutorial.WebUI.Model;
 using WebExpress.Tutorial.WebUI.WebControl;
 using WebExpress.Tutorial.WebUI.WebFragment.ControlPage;
@@ -13,27 +15,29 @@ using WebExpress.WebUI.WebIcon;
 namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
 {
     /// <summary>
-    /// Represents a simple quickfilter test board for demonstration purposes.
+    /// Demonstrates the quickbar: its filter items and the items that sort, group and nest
+    /// the rows of a table.
     /// </summary>
     [WebIcon<IconControlQuickfilter>]
-    [Title("Quickfilter")]
+    [Title("Quickbar")]
     [Scope<IScopeGeneral>]
     [Scope<IScopeControl>]
     [Scope<IScopeControlWebUI>]
-    public sealed class Quickfilter : PageControl
+    public sealed class Quickbar : PageControl
     {
         /// <summary>
         /// Initializes a new instance of the class.
         /// </summary>
-        public Quickfilter(IPageContext pageContext, ISitemapManager sitemapManager)
+        public Quickbar(IPageContext pageContext, ISitemapManager sitemapManager)
         {
             Stage.AddEvent(Event.CHANGE_FILTER_EVENT);
+            Stage.AddEvent(Event.CHANGE_ARRANGE_EVENT);
 
-            Stage.Description = "A `Quickfilter` control provides a compact way to display and manage active filters within a page. It can host multiple filter components and visually represent the currently applied filter set. Quickfilters are typically used to refine lists, tables, or dashboards without requiring full-page reloads.\n\nAll items are backed by the same client-side filter registry and the same `ActionFilter`, so a bar may freely mix one-click chips, avatars and dropdowns. Every other control carrying an `ActionFilter` - an ordinary button or dropdown item, for instance - takes part in the same filter set, which is why the examples below stay in sync with each other.";
+            Stage.Description = "The `Quickbar` sits above a table or list and reshapes it in a click. Its Quickfilter items decide which records are visible, its Quicksort items their order, its Quickgroup items the sections they fall into and its Quickhierarchy items the tree they form - so the same records serve a standup (active tasks, grouped by assignee, ordered by urgency) and an architecture review (the same tasks as dependency chains) without a reload.\n\nAll filter items are backed by the same client-side filter registry and the same `ActionFilter`, so a bar may freely mix one-click chips, avatars and dropdowns. Every other control carrying an `ActionFilter` - an ordinary button or dropdown item, for instance - takes part in the same filter set, which is why the examples below stay in sync with each other. The arrange items keep their choice per scope; the table examples at the end each have a scope of their own.";
 
             Stage.Controls =
             [
-                new ControlQuickfilter()
+                new ControlQuickbar()
                 .Add
                 (
                     new ControlQuickfilterItemButton("status")
@@ -113,7 +117,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
             ];
 
             Stage.Code = @"
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemButton(""status"")
@@ -204,7 +208,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     Icon = _ => new IconFolderOpen(),
                     PrimaryAction = _ => new ActionFilter() { Group = ""state"", Exclusive = true }
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemButton("state-open")
@@ -232,7 +236,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     Badge = _ => ""12"",
                     BadgeColor = _ => new PropertyColorBackgroundBadge(TypeColorBackgroundBadge.Danger)
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemButton("badge-plain")
@@ -267,7 +271,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                 {
                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Success)
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemButton("color-default")
@@ -308,7 +312,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     Color = _ => ""#1d4ed8"",
                     PrimaryAction = _ => new ActionFilter() { Group = ""owner"" }
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemAvatar("owner-guybrush")
@@ -349,7 +353,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                         Text = _ => ""Current"",
                         PrimaryAction = _ => new ActionFilter() { Group = ""release"", Exclusive = true }
                     })",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemDropdown("release")
@@ -387,7 +391,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                         Text = _ => ""Bug"",
                         PrimaryAction = _ => new ActionFilter() { Group = ""labels"" }
                     })",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemMultiSelect("labels")
@@ -430,7 +434,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     Tooltip = _ => ""Create a new filter"",
                     PrimaryAction = _ => new ActionModal(""addfiltermodal"")
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add
                     (
                         new ControlQuickfilterItemButton("area-frontend")
@@ -458,7 +462,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                 {
                     Text = _ => ""New filter""
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add(new ControlQuickfilterItemAdd("addfilter-labeled")
                     {
                         Text = _ => "New filter",
@@ -475,13 +479,129 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                 {
                     Icon = _ => new IconWandMagic()
                 }",
-                new ControlQuickfilter()
+                new ControlQuickbar()
                     .Add(new ControlQuickfilterItemAdd("addfilter-icon")
                     {
                         Text = _ => "Smart filter",
                         Icon = _ => new IconWandMagic()
                     })
             );
+
+            Stage.AddItem
+            (
+                typeof(ControlQuicksortItem),
+                "ControlQuicksortItem",
+                "Orders the rows of the bound table. Each option names the field it orders by - a column id or a field the rows carry - and the direction it starts in; the chip reverses it with its own button, and a click on a column header takes part in the same order. Choosing the first entry of the menu restores the authored order.",
+                @"new ControlQuicksortItem(""sort"")
+                    .Add
+                    (
+                        new ControlQuicksortOption(""urgency"") { Text = _ => ""Urgency"", Field = ""urgency"", Direction = TypeSortDirection.Descending },
+                        new ControlQuicksortOption(""title"") { Text = _ => ""Title"", Field = ""title"" }
+                    )",
+                new ControlQuickbar("sort-bar") { Scope = _ => "tasks-sort" }
+                    .Add(new ControlQuicksortItem("sort")
+                        .Add
+                        (
+                            new ControlQuicksortOption("urgency") { Text = _ => "Urgency", Field = "urgency", Direction = TypeSortDirection.Descending },
+                            new ControlQuicksortOption("title") { Text = _ => "Title", Field = "title" }
+                        )),
+                TaskTable("tasks-sort")
+            );
+
+            Stage.AddItem
+            (
+                typeof(ControlQuickgroupItem),
+                "ControlQuickgroupItem",
+                "Splits the rows into sections by the values of a field. A task assigned to two people appears in both of their groups, and tasks without an assignee are collected in a last group; each header collapses its group and counts its rows.",
+                @"new ControlQuickgroupItem(""group"")
+                    .Add
+                    (
+                        new ControlQuickgroupOption(""assignee"") { Text = _ => ""Assignee"", Field = ""assignee"" },
+                        new ControlQuickgroupOption(""status"") { Text = _ => ""Status"", Field = ""status"" }
+                    )",
+                new ControlQuickbar("group-bar") { Scope = _ => "tasks-group" }
+                    .Add
+                    (
+                        new ControlQuickfilterItemButton("tasks-group-active") { Text = _ => "Active", PrimaryAction = _ => new ActionFilter() },
+                        new ControlQuickgroupItem("group")
+                            .Add
+                            (
+                                new ControlQuickgroupOption("assignee") { Text = _ => "Assignee", Field = "assignee" },
+                                new ControlQuickgroupOption("status") { Text = _ => "Status", Field = "status" }
+                            )
+                    ),
+                TaskTable("tasks-group")
+            );
+
+            Stage.AddItem
+            (
+                typeof(ControlQuickhierarchyItem),
+                "ControlQuickhierarchyItem",
+                "Shows the rows as a tree. The tree is a view, not a property of the data: the option names the field that holds the parent, so the same tasks are a breakdown by parent in one view and a chain of what blocks what in the next. A task blocked by two tasks hangs below both, and when a search hides a parent, it stays visible dimmed so the path to the match is kept.",
+                @"new ControlQuickhierarchyItem(""tree"")
+                    .Add
+                    (
+                        new ControlQuickhierarchyOption(""parent"") { Text = _ => ""Breakdown"", ParentField = ""parent"" },
+                        new ControlQuickhierarchyOption(""deps"") { Text = _ => ""Dependencies"", ParentField = ""blockedBy"" }
+                    )",
+                new ControlQuickbar("tree-bar") { Scope = _ => "tasks-tree" }
+                    .Add(new ControlQuickhierarchyItem("tree")
+                        .Add
+                        (
+                            new ControlQuickhierarchyOption("parent") { Text = _ => "Breakdown", ParentField = "parent" },
+                            new ControlQuickhierarchyOption("deps") { Text = _ => "Dependencies", ParentField = "blockedBy" }
+                        )),
+                TaskTable("tasks-tree")
+            );
+        }
+
+        /// <summary>
+        /// Builds a small task table that follows the quickbar of a scope. The parent, the
+        /// blockers and the urgency arrange the rows without being shown, so they travel as
+        /// fields of the rows rather than as columns.
+        /// </summary>
+        /// <param name="scope">The scope of the quickbar the table follows.</param>
+        /// <returns>The table.</returns>
+        private static ControlTable TaskTable(string scope)
+        {
+            ControlTableRow Task(string id, string title, string assignee, string status, string urgency, string parent, string blockedBy)
+            {
+                var row = new ControlTableRow($"{scope}-{id}");
+                row.Fields["urgency"] = urgency;
+                row.Fields["parent"] = string.IsNullOrEmpty(parent) ? "" : $"{scope}-{parent}";
+                row.Fields["blockedBy"] = string.Join(",", (blockedBy ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(x => $"{scope}-{x}"));
+                row.Add
+                (
+                    new ControlTableCell() { Text = _ => title },
+                    new ControlTableCell() { Text = _ => assignee },
+                    new ControlTableCell() { Text = _ => status }
+                );
+
+                return row;
+            }
+
+            var table = new ControlTable($"{scope}-table")
+            {
+                Bind = _ => new Binding().Add(new BindQuickbar { Scope = scope })
+            };
+
+            table.AddColumns
+            (
+                new ControlTableColumn("title") { Title = _ => "Title" },
+                new ControlTableColumn("assignee") { Title = _ => "Assignee" },
+                new ControlTableColumn("status") { Title = _ => "Status" }
+            );
+
+            table.AddRows
+            (
+                Task("t1", "Release 2.0", "Guybrush", "active", "2", "", ""),
+                Task("t2", "Fix the map loader", "Elaine", "active", "3", "t1", "t4"),
+                Task("t3", "Write release notes", "", "open", "1", "t1", "t2"),
+                Task("t4", "Upgrade the engine", "Guybrush,Elaine", "active", "3", "t1", ""),
+                Task("t5", "Review the save format", "Elaine", "done", "1", "t2", "t2,t4")
+            );
+
+            return table;
         }
     }
 }

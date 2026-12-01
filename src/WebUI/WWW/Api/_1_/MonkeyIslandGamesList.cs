@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using WebExpress.Tutorial.WebUI.Model;
+using WebExpress.WebApp.WebArrange;
 using WebExpress.WebApp.WebRestApi;
 using WebExpress.WebCore.WebApplication;
 using WebExpress.WebCore.WebAttribute;
@@ -28,33 +29,64 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         }
 
         /// <summary>
-        /// Retrieves a queryable collection of index items that match the specified query criteria.
+        /// Declares how a quickbar may arrange the games: by name or release year, in decades or
+        /// as originals and remakes, and as a tree of each original with its remakes.
         /// </summary>
-        /// <param name="query">
-        /// An object containing the query parameters used to filter and select index items. Cannot 
-        /// be null.
-        /// </param>
-        /// <param name="context">
-        /// The context in which the query is executed. Provides additional information or constraints 
-        /// for the retrieval operation. Cannot be null.
-        /// </param>
-        /// <param name="request">
-        /// The request that provides the operational context.
-        /// </param>
-        /// <returns>
-        /// An enumerable collection that satisfy the query criteria. The
-        /// collection is empty if no items match.
-        /// </returns>
-        protected override IEnumerable<RestApiListItem> RetrieveItems(IQuery<Game> query, IQueryContext context, IRequest request)
+        /// <param name="definitions">The definitions to add to.</param>
+        protected override void ConfigureArrange(ArrangeDefinitions<Game> definitions)
         {
-            return query.Apply(ViewModel.MonkeyIslandGames.AsQueryable())
-                .Select(x => new RestApiListItem
-                {
-                    Id = x.Id.ToString(),
-                    Text = x.Name,
-                    SecondaryAction = GetSecondaryAction(request).ToJson(),
-                    Options = GetOptions(request).Select(option => option.ToJson())
-                });
+            definitions
+                .SortBy("name", "Name", "Name", "arrow-down-a-z")
+                .SortBy("year", "ReleaseYear", "Release year", "calendar")
+                .GroupBy("decade", x => $"{x.ReleaseYear / 10 * 10}s", "Decade", "calendar")
+                .GroupBy("kind", x => x.IsRemake ? "Remake" : "Original", "Original or remake", "layers")
+                .HierarchyBy("remake", x => OriginalOf(x)?.Id, "Remakes below their original", "sitemap");
+        }
+
+        /// <summary>
+        /// Returns the games; the query of a request is applied to them.
+        /// </summary>
+        /// <param name="context">The query context.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>The games.</returns>
+        protected override IQueryable<Game> RetrieveSource(IQueryContext context, IRequest request)
+        {
+            return ViewModel.MonkeyIslandGames.AsQueryable();
+        }
+
+        /// <summary>
+        /// Creates the list item of a game.
+        /// </summary>
+        /// <param name="item">The game.</param>
+        /// <param name="context">The query context.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>The list item.</returns>
+        protected override RestApiListItem CreateListItem(Game item, IQueryContext context, IRequest request)
+        {
+            return new RestApiListItem
+            {
+                Id = item.Id.ToString(),
+                Text = item.Name,
+                SecondaryAction = GetSecondaryAction(request).ToJson(),
+                Options = GetOptions(request).Select(option => option.ToJson())
+            };
+        }
+
+        /// <summary>
+        /// Finds the original a remake was made from. The data model keeps no link between them,
+        /// which is the point of the demo: the hierarchy is a view the endpoint derives, here
+        /// from a remake's name beginning with the name of its original.
+        /// </summary>
+        /// <param name="game">The game.</param>
+        /// <returns>The original, or null for an original.</returns>
+        private static Game OriginalOf(Game game)
+        {
+            return game.IsRemake
+                ? ViewModel.MonkeyIslandGames
+                    .Where(x => !x.IsRemake && game.Name.StartsWith(x.Name, System.StringComparison.OrdinalIgnoreCase))
+                    .OrderByDescending(x => x.Name.Length)
+                    .FirstOrDefault()
+                : null;
         }
 
         /// <summary>

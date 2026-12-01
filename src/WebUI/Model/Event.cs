@@ -31,6 +31,11 @@
         CHANGE_FILTER_EVENT,
 
         /// <summary>
+        /// Event triggered when the sort, grouping or hierarchy of a quickbar scope changes.
+        /// </summary>
+        CHANGE_ARRANGE_EVENT,
+
+        /// <summary>
         /// Event triggered when a dropdown menu is shown.
         /// </summary>
         DROPDOWN_SHOW_EVENT,
@@ -448,6 +453,7 @@
                 Event.CLICK_EVENT => "webexpress.webui.click",
                 Event.DOUBLE_CLICK_EVENT => "webexpress.webui.dbclick",
                 Event.CHANGE_FILTER_EVENT => "webexpress.webui.change.filter",
+                Event.CHANGE_ARRANGE_EVENT => "webexpress.webui.change.arrange",
                 Event.DROPDOWN_SHOW_EVENT => "webexpress.webui.dropdown.show",
                 Event.DROPDOWN_HIDDEN_EVENT => "webexpress.webui.dropdown.hidden",
                 Event.CHANGE_FAVORITE_EVENT => "webexpress.webui.change.favorite",
@@ -549,6 +555,7 @@
                 Event.CLICK_EVENT => "Event triggered when an element is clicked.",
                 Event.DOUBLE_CLICK_EVENT => "Event triggered when an element is double-clicked.",
                 Event.CHANGE_FILTER_EVENT => "Event triggered when a filter changes, typically in search or filter controls.",
+                Event.CHANGE_ARRANGE_EVENT => "Event triggered when the sort, grouping or hierarchy of a quickbar scope changes.",
                 Event.DROPDOWN_SHOW_EVENT => "Event triggered when a dropdown menu is shown.",
                 Event.DROPDOWN_HIDDEN_EVENT => "Event triggered when a dropdown menu is hidden.",
                 Event.CHANGE_FAVORITE_EVENT => "Event triggered when a favorite changes.",

@@ -20,25 +20,25 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
     /// Represents the quickfilter control for the tutorial.
     /// </summary>
     [WebIcon<IconControlQuickfilter>]
-    [Title("Quickfilter")]
+    [Title("Quickbar")]
     [Scope<IScopeGeneral>]
     [Scope<IScopeControl>]
     [Scope<IScopeControlWebApp>]
-    public sealed class Quickfilter : PageControl
+    public sealed class Quickbar : PageControl
     {
         /// <summary>
         /// Initializes a new instance of the class.
         /// </summary>
         /// <param name="pageContext">The context of the page where the list control is used.</param>
         /// <param name="sitemapManager">The sitemap manager for managing site navigation.</param>
-        public Quickfilter(IPageContext pageContext, ISitemapManager sitemapManager)
+        public Quickbar(IPageContext pageContext, ISitemapManager sitemapManager)
         {
-            Stage.Description = @"The `Quickfilter` control provides a lightweight and intuitive way to filter data using predefined criteria. Inside a `ControlViewState` the quickfilter writes the active filter set into the shared state and re-queries the bound resource, so every control that renders it - here a tile panel - re-renders without a `BindFilter` wire. It shows both the REST-loaded filter chips and authored dropdown items - a multi-select (Games) and a single-select (Platform) - whose selections flow into the same shared filter.";
+            Stage.Description = @"The REST-backed `Quickbar` filters, sorts, groups and nests data that a server delivers. Inside a `ControlViewState` the quickfilter writes the active filter set into the shared state and re-queries the bound resource, so every control that renders it - here a tile panel - re-renders without a `BindQuickbar` wire. It shows both the REST-loaded filter chips and authored dropdown items - a multi-select (Games) and a single-select (Platform) - whose selections flow into the same shared filter.";
 
             // the quickfilter loads its filter definitions through its own service
             // and, bound to the games resource, writes the active filter into the
-            // shared state and re-queries it - so no BindFilter is needed
-            var quickfilter = new ControlDataQuickfilter("myQuickfilter")
+            // shared state and re-queries it - so no BindQuickbar is needed
+            var quickfilter = new ControlDataQuickbar("myQuickfilter")
                 .DataService<MonkeyIslandGamesQuickfilter>();
 
             // authored dropdown items load their options from a REST endpoint; the
@@ -95,23 +95,60 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
 
             Stage.AddProperty
             (
-                "FilterScope",
+                "Scope",
                 "Both bars load the same filter identifiers. Select a filter in each bar and observe that only its own tiles change.",
-                @"new ControlDataQuickfilter(""leftFilters"") { FilterScope = _ => ""games-left"" }
+                @"new ControlDataQuickbar(""leftFilters"") { Scope = _ => ""games-left"" }
                     .DataService<MonkeyIslandGamesQuickfilter>();
                 new ControlDataTile(""leftGames"")
                 {
-                    Bind = _ => new Binding().Add(new BindFilter { FilterScope = ""games-left"" })
+                    Bind = _ => new Binding().Add(new BindQuickbar { Scope = ""games-left"" })
                 }.DataService<MonkeyIslandGamesTile>();",
                 new ControlPanel("independent-filters",
-                    new ControlDataQuickfilter("leftFilters") { FilterScope = _ => "games-left" }.DataService<MonkeyIslandGamesQuickfilter>(),
-                    new ControlDataTile("leftGames") { Bind = _ => new Binding().Add(new BindFilter { FilterScope = "games-left" }) }.DataService<MonkeyIslandGamesTile>(),
-                    new ControlDataQuickfilter("rightFilters") { FilterScope = _ => "games-right" }.DataService<MonkeyIslandGamesQuickfilter>(),
-                    new ControlDataTile("rightGames") { Bind = _ => new Binding().Add(new BindFilter { FilterScope = "games-right" }) }.DataService<MonkeyIslandGamesTile>())
+                    new ControlDataQuickbar("leftFilters") { Scope = _ => "games-left" }.DataService<MonkeyIslandGamesQuickfilter>(),
+                    new ControlDataTile("leftGames") { Bind = _ => new Binding().Add(new BindQuickbar { Scope = "games-left" }) }.DataService<MonkeyIslandGamesTile>(),
+                    new ControlDataQuickbar("rightFilters") { Scope = _ => "games-right" }.DataService<MonkeyIslandGamesQuickfilter>(),
+                    new ControlDataTile("rightGames") { Bind = _ => new Binding().Add(new BindQuickbar { Scope = "games-right" }) }.DataService<MonkeyIslandGamesTile>())
+            );
+
+            Stage.AddProperty
+            (
+                "Arrange",
+                "The quicksort, quickgroup and quickhierarchy items take their options from the endpoint of the list, which declares them once in `ConfigureArrange`. The server arranges the whole result before a page is cut: it orders the games, groups them by decade or as originals and remakes, and hangs each remake below its original - a link the data model does not have, derived by the endpoint as a view.",
+                @"new ControlDataQuickbar(""arrangeBar"") { Scope = _ => ""games-arrange"" }
+                    .Add
+                    (
+                        new ControlDataQuicksortItem(""sort"") { RestEndpoint = _ => sitemapManager.GetUri<MonkeyIslandGamesList>(pageContext) },
+                        new ControlDataQuickgroupItem(""group"") { RestEndpoint = _ => sitemapManager.GetUri<MonkeyIslandGamesList>(pageContext) },
+                        new ControlDataQuickhierarchyItem(""tree"") { RestEndpoint = _ => sitemapManager.GetUri<MonkeyIslandGamesList>(pageContext) }
+                    );
+                new ControlDataList(""arrangedGames"")
+                {
+                    Bind = _ => new Binding().Add(new BindQuickbar { Scope = ""games-arrange"" })
+                }.DataService<MonkeyIslandGamesList>();
+
+                // the endpoint
+                protected override void ConfigureArrange(ArrangeDefinitions<Game> definitions)
+                {
+                    definitions
+                        .SortBy(""name"", ""Name"", ""Name"")
+                        .SortBy(""year"", ""ReleaseYear"", ""Release year"")
+                        .GroupBy(""decade"", x => $""{x.ReleaseYear / 10 * 10}s"", ""Decade"")
+                        .GroupBy(""kind"", x => x.IsRemake ? ""Remake"" : ""Original"", ""Original or remake"")
+                        .HierarchyBy(""remake"", x => OriginalOf(x)?.Id, ""Remakes below their original"");
+                }",
+                new ControlPanel("arranged-games",
+                    new ControlDataQuickbar("arrangeBar") { Scope = _ => "games-arrange" }
+                        .Add
+                        (
+                            new ControlDataQuicksortItem("arrange-sort") { RestEndpoint = _ => sitemapManager.GetUri<MonkeyIslandGamesList>(pageContext) },
+                            new ControlDataQuickgroupItem("arrange-group") { RestEndpoint = _ => sitemapManager.GetUri<MonkeyIslandGamesList>(pageContext) },
+                            new ControlDataQuickhierarchyItem("arrange-tree") { RestEndpoint = _ => sitemapManager.GetUri<MonkeyIslandGamesList>(pageContext) }
+                        ),
+                    new ControlDataList("arrangedGames") { Bind = _ => new Binding().Add(new BindQuickbar { Scope = "games-arrange" }) }.DataService<MonkeyIslandGamesList>())
             );
 
             Stage.Code = @"
-            var quickfilter = new ControlDataQuickfilter(""myQuickfilter"")
+            var quickfilter = new ControlDataQuickbar(""myQuickfilter"")
                 .DataService<MonkeyIslandGamesQuickfilter>();
 
             quickfilter.Add
