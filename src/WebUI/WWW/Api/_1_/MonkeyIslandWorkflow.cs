@@ -158,7 +158,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         /// Builds the states the tutorial starts from.
         /// </summary>
         /// <returns>The seed states.</returns>
-        private static IEnumerable<RestApiWorkflowState> SeedStates()
+        internal static IEnumerable<RestApiWorkflowState> SeedStates()
         {
             return
             [
@@ -274,7 +274,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         /// Builds the transitions the tutorial starts from.
         /// </summary>
         /// <returns>The seed transitions.</returns>
-        private static IEnumerable<RestApiWorkflowTransition> SeedTransitions()
+        internal static IEnumerable<RestApiWorkflowTransition> SeedTransitions()
         {
             return
             [

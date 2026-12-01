@@ -58,8 +58,6 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
 
             Stage.Description += " Select Add State to pick an unused state from the catalog. Each catalog entry can appear once in the workflow.";
 
-            Stage.Description += " The header above the designer shows the `Name` and the `Description` the data service returns from `Retrieve`. Both are edited inline: hover a field and click the pen, or double-click it. An edited value is saved with the next autosave and reaches `Update` as part of the workflow, so it is still there after a reload.";
-
             Stage.Code = @"
             new ControlDataWorkflow()
             {
@@ -72,6 +70,25 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                     new RestApiWorkflowState { Id = ""on-shore"", Label = ""On shore"" }
                 }))
                 .DataService<MonkeyIslandWorkflow>();";
+
+            Stage.AddProperty
+            (
+                "DraftService",
+                "Declares the endpoint the unpublished workflow is written to, which separates the two meanings of save: every change goes to the draft, nothing the running processes see, and the data service is reached only through the publish button, whose `PUT` applies the workflow and ends the draft in the same step. The footer gains the publish button at its start, and the draft state and the discard link at its end. The draft endpoint derives from `RestApiWorkflowDraft`, which keeps a revision of the draft and refuses a save edited on top of another one: open this page in a second browser session, change the workflow in both, and the second save reports the conflict instead of overwriting the first. The sample edits a workflow of its own, so the sample above does not write over its draft.",
+                @"
+            new ControlDataWorkflow()
+                .State(s => s.Id(""monkeyisland-drafted""))
+                .DataService<MonkeyIslandWorkflowDrafted>()
+                .DraftService<MonkeyIslandWorkflowDraft>();",
+                new ControlDataWorkflow()
+                {
+                    Grid = _ => 20,
+                    GridSnap = _ => true
+                }
+                    .State(s => s.Id("monkeyisland-drafted"))
+                    .DataService<MonkeyIslandWorkflowDrafted>()
+                    .DraftService<MonkeyIslandWorkflowDraft>()
+            );
         }
     }
 }
