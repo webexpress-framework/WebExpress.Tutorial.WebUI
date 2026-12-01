@@ -58,6 +58,8 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
 
             Stage.Description += " Select Add State to pick an unused state from the catalog. Each catalog entry can appear once in the workflow.";
 
+            Stage.Description += " The header above the designer shows the `Name` and the `Description` the data service returns from `Retrieve`. Both are edited inline: hover a field and click the pen, or double-click it. An edited value is saved with the next autosave and reaches `Update` as part of the workflow, so it is still there after a reload.";
+
             Stage.Code = @"
             new ControlDataWorkflow()
             {
