@@ -2,6 +2,7 @@
 using WebExpress.Tutorial.WebUI.WebFragment.ControlPage;
 using WebExpress.Tutorial.WebUI.WebPage;
 using WebExpress.Tutorial.WebUI.WebScope;
+using WebExpress.WebApp.WebPage;
 using WebExpress.WebApp.WebScope;
 using WebExpress.WebCore.WebAttribute;
 using WebExpress.WebCore.WebHtml;
@@ -113,6 +114,93 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                         Widget = _ => ""analytics""
                     }
                 );";
+
+            Stage.AddProperty
+            (
+                "Follow a search box and a quickbar",
+                "A board follows a search box and a quickbar through the same binds a table uses: `Bind` takes a `BindSearch` naming the search box and a `BindQuickbar` naming the scope of the bar. The board hands the term and the selected chips to every widget renderer as its third argument; a widget type registered as `queryable` is drawn again whenever they change, the other widgets stay as they are. The board carries the class `wx-dashboard-queryable` while it holds such a widget, so a page can show its query surface only then. The crew widget of this page is registered in its script `dashboard.tutorial.js`, its texts in `i18n/en.js` and `i18n/de.js`; the revision in its caption counts the queries it was drawn for.",
+                @"
+                new ControlSearch(""dashboard-crew-search"") { Placeholder = _ => ""Search the crew"" };
+
+                new ControlQuickbar() { Scope = _ => ""dashboard-crew"" }
+                    .Add
+                    (
+                        new ControlQuickfilterItemButton(""crew-pirate"") { Text = _ => ""Pirates"", PrimaryAction = _ => new ActionFilter() },
+                        new ControlQuickfilterItemButton(""crew-ghost"") { Text = _ => ""Ghosts"", PrimaryAction = _ => new ActionFilter() }
+                    );
+
+                new ControlDashboard(RandomId.Create())
+                {
+                    Bind = _ => new Binding()
+                        .Add(new BindSearch() { Source = ""dashboard-crew-search"" })
+                        .Add(new BindQuickbar() { Scope = ""dashboard-crew"" })
+                }
+                    .Add(new ControlDashboardColumn(""crew"", ""Crew"", ""*""))
+                    .Add(new ControlDashboardWidget(""crew"") { Column = _ => 0, Widget = _ => ""tutorial_crew"" });
+
+                webexpress.webui.DashboardWidgets.register(""tutorial_crew"", {
+                    title: webexpress.webui.I18N.translate(""webexpress.tutorial.webui:widget.crew.title""),
+                    icon: ""user"",
+                    queryable: true,
+
+                    render: function (container, data, query) {
+                        // query.search, query.searchType, query.filters, query.revision
+                    }
+                });",
+                new ControlSearch("dashboard-crew-search")
+                {
+                    Placeholder = _ => "Search the crew"
+                },
+                new ControlQuickbar()
+                {
+                    Scope = _ => "dashboard-crew"
+                }
+                .Add
+                (
+                    new ControlQuickfilterItemButton("crew-pirate")
+                    {
+                        Text = _ => "Pirates",
+                        Icon = _ => new IconSkull(),
+                        PrimaryAction = _ => new ActionFilter()
+                    },
+                    new ControlQuickfilterItemButton("crew-ghost")
+                    {
+                        Text = _ => "Ghosts",
+                        Icon = _ => new IconGhost(),
+                        PrimaryAction = _ => new ActionFilter()
+                    }
+                ),
+                new ControlDashboard(RandomId.Create())
+                {
+                    Bind = _ => new Binding()
+                        .Add(new BindSearch() { Source = "dashboard-crew-search" })
+                        .Add(new BindQuickbar() { Scope = "dashboard-crew" })
+                }
+                .Add
+                (
+                    new ControlDashboardColumn("crew", "Crew", "*"),
+                    new ControlDashboardColumn("status", "Status", "*")
+                )
+                .Add
+                (
+                    new ControlDashboardWidget("crew")
+                    {
+                        Title = _ => "Crew",
+                        Icon = _ => new IconUser(),
+                        Color = _ => "green",
+                        Column = _ => 0,
+                        Widget = _ => "tutorial_crew"
+                    },
+                    new ControlDashboardWidget("status")
+                    {
+                        Title = _ => "System Status",
+                        Icon = _ => new IconDiagramProject(),
+                        Color = _ => "blue",
+                        Column = _ => 1,
+                        Widget = _ => "system"
+                    }
+                )
+            );
 
             Stage.AddItem
             (
@@ -299,6 +387,26 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     }
                 )
             );
+        }
+
+        /// <summary>
+        /// Adds the script of the tutorial, which registers the crew widget that follows the
+        /// search box and the quickbar of its board, after the translations it reads.
+        /// </summary>
+        /// <param name="renderContext">The context for rendering the page.</param>
+        /// <param name="visualTree">The visual tree of the web application.</param>
+        public override void Process(IRenderContext renderContext, VisualTreeWebApp visualTree)
+        {
+            var route = renderContext.PageContext.ApplicationContext.Route;
+
+            visualTree.AddHeaderScriptLink
+            (
+                route.Concat("assets/js/i18n/en.js").ToString(),
+                route.Concat("assets/js/i18n/de.js").ToString(),
+                route.Concat("assets/js/dashboard.tutorial.js").ToString()
+            );
+
+            base.Process(renderContext, visualTree);
         }
     }
 }
