@@ -45,17 +45,17 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
 
             Stage.AddProperty
             (
-                "StorageKey",
-                @"The chevron at the top right **folds the overview into one line** that keeps the figures at a glance - name, day, days left, progress, capacity and trend - and opens it again. The browser remembers the choice, and overviews without a `StorageKey` share it: a reader who folded one finds every overview folded on the next page. An overview whose state should be its own names a key of its own, like the one below, which folds without taking the overview above along.",
+                "PersistKey",
+                @"The chevron at the top right **folds the overview into one line** that keeps the figures at a glance - name, day, days left, progress, capacity and trend - and opens it again. The browser remembers the choice, and overviews without a `PersistKey` share it: a reader who folded one finds every overview folded on the next page. An overview whose state should be its own names a key of its own, like the one below, which folds without taking the overview above along.",
                 @"
                 new ControlDataScrumSprint(""monkeyIslandSprintOwn"")
                 {
-                    StorageKey = _ => ""tutorial.sprint.own""
+                    PersistKey = _ => ""tutorial.sprint.own""
                 }
                     .DataService<RestApiScrumSprint>();",
                 new ControlDataScrumSprint("monkeyIslandSprintOwn")
                 {
-                    StorageKey = _ => "tutorial.sprint.own"
+                    PersistKey = _ => "tutorial.sprint.own"
                 }
                     .DataService<RestApiScrumSprint>()
             );

@@ -277,14 +277,14 @@ The control has **two readings**, and which one it takes is decided by whether a
 
             Stage.AddProperty
             (
-                "StorageKey",
-                @"A panel **folds into its header line**: the chevron at the end of the heading hides the description and the tiles and brings in the summary, so a panel in a narrow sidebar takes a single line and still answers whether anything is wrong. Open, the summary steps aside, because the tiles already show what it would count. The tiles keep counting while folded, so the summary in the folded line stays current. The browser remembers the choice, and panels without a `StorageKey` share it - a reader who folded one finds every panel folded on the next page. A panel whose state should be its own names a key of its own, like the one below, which folds without taking the other panels on this page along.",
+                "PersistKey",
+                @"A panel **folds into its header line**: the chevron at the end of the heading hides the description and the tiles and brings in the summary, so a panel in a narrow sidebar takes a single line and still answers whether anything is wrong. Open, the summary steps aside, because the tiles already show what it would count. The tiles keep counting while folded, so the summary in the folded line stays current. The browser remembers the choice, and panels without a `PersistKey` share it - a reader who folded one finds every panel folded on the next page. A panel whose state should be its own names a key of its own, like the one below, which folds without taking the other panels on this page along.",
                 "The summary is the only status left in the folded line, which is why it carries the colour of the worst agreement.",
                 @"
                 new ControlSla(""slaPanelFold"", /* ... */)
                 {
                     Label = _ => ""Night watch"",
-                    StorageKey = _ => ""tutorial.sla.nightwatch""
+                    PersistKey = _ => ""tutorial.sla.nightwatch""
                 };",
                 new ControlSla
                 (
@@ -295,7 +295,7 @@ The control has **two readings**, and which one it takes is decided by whether a
                 {
                     Label = _ => "Night watch",
                     Description = _ => "Fold it with the chevron at the end of the heading.",
-                    StorageKey = _ => "tutorial.sla.nightwatch"
+                    PersistKey = _ => "tutorial.sla.nightwatch"
                 }
             );
 
