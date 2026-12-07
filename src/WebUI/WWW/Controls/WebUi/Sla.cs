@@ -245,7 +245,7 @@ The control has **two readings**, and which one it takes is decided by whether a
             Stage.AddProperty
             (
                 "ShowSummary",
-                @"The summary counts the framed agreements per status with the empty counts left out, and reports the ones that need attention first, because a summary is read from the left. It is computed on the server from the same evaluation the tiles render and kept current by the client as they change status, so it can never disagree with what is shown underneath it. `ShowSummary` drops it - a panel of two agreements that speak for themselves does not need one.",
+                @"The summary counts the framed agreements per status with the empty counts left out, and reports the ones that need attention first, because a summary is read from the left. It is computed on the server from the same evaluation the tiles render and kept current by the client as they change status, so it can never disagree with what is shown underneath it. The client shows it in the **folded** line only: open, the tiles below the heading already show every status - fold the panels below to see it. `ShowSummary` drops it - a panel of two agreements that speak for themselves does not need one, not even folded.",
                 "The panel only turns grey when **every** agreement is paused: a single stopped clock among running ones says nothing about the set. An empty panel says so rather than showing an empty count.",
                 @"
                 new ControlSla(""slaPanelQuiet"", /* ... */)
@@ -272,6 +272,30 @@ The control has **two readings**, and which one it takes is decided by whether a
                 {
                     Label = _ => "Shore leave",
                     Description = _ => "Every clock stopped, so the panel is stopped too."
+                }
+            );
+
+            Stage.AddProperty
+            (
+                "StorageKey",
+                @"A panel **folds into its header line**: the chevron at the end of the heading hides the description and the tiles and brings in the summary, so a panel in a narrow sidebar takes a single line and still answers whether anything is wrong. Open, the summary steps aside, because the tiles already show what it would count. The tiles keep counting while folded, so the summary in the folded line stays current. The browser remembers the choice, and panels without a `StorageKey` share it - a reader who folded one finds every panel folded on the next page. A panel whose state should be its own names a key of its own, like the one below, which folds without taking the other panels on this page along.",
+                "The summary is the only status left in the folded line, which is why it carries the colour of the worst agreement.",
+                @"
+                new ControlSla(""slaPanelFold"", /* ... */)
+                {
+                    Label = _ => ""Night watch"",
+                    StorageKey = _ => ""tutorial.sla.nightwatch""
+                };",
+                new ControlSla
+                (
+                    "slaPanelFold",
+                    CreateStatic("slaPanelFoldA", "Light the lanterns", 330),
+                    CreateStatic("slaPanelFoldB", "Watch for the ghost ship", 210)
+                )
+                {
+                    Label = _ => "Night watch",
+                    Description = _ => "Fold it with the chevron at the end of the heading.",
+                    StorageKey = _ => "tutorial.sla.nightwatch"
                 }
             );
 
