@@ -210,6 +210,51 @@ namespace WebExpress.Tutorial.WebUI.Model
                 Status = "backlog",
                 Rank = 3
             };
+
+            // chores carry no estimate (Points stays null): "Sprint LeChuck 3" holds
+            // chores only and counts its items, the product backlog mixes them with
+            // estimated stories and sums the points of those that have one
+            yield return new ScrumItem
+            {
+                Id = Guid.Parse("9B3E1F52-6C1D-4E0A-8F37-2D5A7C4E1B08"),
+                Type = "chore",
+                Icon = "wx-icon-light wx-icon-light-beer-mug",
+                Key = "MI-108",
+                Title = "Stock the Sea Monkey with grog.",
+                Priority = "P3",
+                Points = null,
+                SprintId = Guid.Parse("4C6C7AEA-2AF3-4312-BB20-422D5E6F5291"),
+                Status = "todo",
+                Rank = 1
+            };
+
+            yield return new ScrumItem
+            {
+                Id = Guid.Parse("1F6A2C83-0B9E-4D57-A214-6E8C3B7D5F90"),
+                Type = "chore",
+                Icon = "wx-icon-light wx-icon-light-paintbrush",
+                Key = "MI-109",
+                Title = "Paint a skull on the main sail.",
+                Priority = "P3",
+                Points = null,
+                SprintId = Guid.Parse("4C6C7AEA-2AF3-4312-BB20-422D5E6F5291"),
+                Status = "todo",
+                Rank = 2
+            };
+
+            yield return new ScrumItem
+            {
+                Id = Guid.Parse("C47D8E19-3A2B-4F65-9E01-7B4C2D8A6E35"),
+                Type = "chore",
+                Icon = "wx-icon-light wx-icon-light-broom",
+                Key = "MI-110",
+                Title = "Sweep the deck of the Sea Monkey.",
+                Priority = "P3",
+                Points = null,
+                SprintId = null,
+                Status = "backlog",
+                Rank = 4
+            };
         }
 
         /// <summary>

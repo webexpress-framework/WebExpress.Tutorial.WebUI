@@ -59,6 +59,39 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                 }
                     .DataService<RestApiScrumSprint>()
             );
+
+            Stage.AddProperty
+            (
+                "Unit",
+                @"A sprint counts in **story points** or in **items**. The control has no setting for it: the endpoint decides from its data and answers the overview with a `unit`. As soon as one item of the active sprint carries an estimate (`RestApiScrumItem.Points` is not `null`), the unit is `points` and the figures are sums of estimates. When no item carries one - a team that does not estimate, or work whose type is never estimated - the unit is `items`: every item weighs one, so commitment, progress, burndown and capacity are numbers of items, and the overview names that unit beside its figures and in the tooltips of the burndown.
+
+The overview below differs from the one above in its data service alone. Its chores leave `Points` at `null`, and its sprint states the capacity as the number of items the crew can take on. `null` is no estimate, `0` is an estimate of nothing: an item with `0` keeps the sprint in points.",
+                @"A sprint that mixes estimated and unestimated items counts in points; the unestimated items weigh nothing in it (`RestApiScrumEstimate.UnitOf`, `Weight`).",
+                @"
+                // the endpoint passes the points on as they are; for the chores they are null
+                protected override RestApiScrumItem ToRestItem(ScrumItem item)
+                {
+                    return new RestApiScrumItem
+                    {
+                        Id = item.Id.ToString(),
+                        Title = item.Title,
+                        Points = item.Points,
+                        SprintId = item.SprintId?.ToString(),
+                        Status = item.Status
+                    };
+                }
+
+                new ControlDataScrumSprint(""monkeyIslandSprintItems"")
+                {
+                    PersistKey = _ => ""tutorial.sprint.items""
+                }
+                    .DataService<MonkeyIslandScrumSprintItems>();",
+                new ControlDataScrumSprint("monkeyIslandSprintItems")
+                {
+                    PersistKey = _ => "tutorial.sprint.items"
+                }
+                    .DataService<MonkeyIslandScrumSprintItems>()
+            );
         }
     }
 }

@@ -78,6 +78,27 @@ The slider starts on exactly the window `MaxSprints` describes, so switching the
                 }
                     .DataService<MonkeyIslandScrumVelocity>()
             );
+
+            Stage.AddProperty
+            (
+                "Unit",
+                @"Every sprint of the history carries a `unit` (`RestApiScrumVelocitySprint.Unit`) that says what `Committed` and `Completed` count: `RestApiScrumEstimate.Points`, the default, or `RestApiScrumEstimate.Items` for a sprint none of whose items carried an estimate. Each column names the unit of its sprint in its tooltip. When every sprint is counted in items, the chart measures velocity as the number of items done, and the average line and the average in the header say items instead of points, as in the history below of a crew that does not estimate its chores.",
+                @"The average is given in items only when every sprint of the history is counted in items. An average over points and items means nothing, so a mixed history averages in points.",
+                @"
+                new RestApiScrumVelocitySprint
+                {
+                    Id = ""g1"",
+                    Name = ""Sprint Grog 1"",
+                    Committed = 6,  // six chores planned
+                    Completed = 5,  // five of them done
+                    Unit = RestApiScrumEstimate.Items
+                };
+
+                new ControlDataScrumVelocity(""velocityItems"")
+                    .DataService<MonkeyIslandScrumVelocityItems>();",
+                new ControlDataScrumVelocity("velocityItems")
+                    .DataService<MonkeyIslandScrumVelocityItems>()
+            );
         }
     }
 }

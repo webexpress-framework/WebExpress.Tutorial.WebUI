@@ -182,7 +182,7 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlDataRelationEditor` | Administers the relation types of a class: both labels of the relation, the classes it accepts, its cardinality, its effect on the workflow, its usage and whether it may still be used, with an editor that previews the relation from either end and drag-and-drop ordering. |
 | `ControlDataScrumBacklog` | Scrum backlog with sprints and drag-and-drop ranking. |
 | `ControlDataScrumSprint` | Active sprint overview with a burndown chart. |
-| `ControlDataScrumTeam` | Sprint team as an avatar group with a story-point modal. |
+| `ControlDataScrumTeam` | Sprint team as an avatar group with a modal of story points or items. |
 | `ControlDataScrumVelocity` | Velocity of the last few sprints as a bar chart. |
 | `ControlChat` | Real-time chat surface. |
 | `ControlCollaborative` | Live presence and collaborative editing indicators. |

@@ -483,7 +483,9 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
 
                 item.AssigneeId = string.IsNullOrWhiteSpace(payload.AssigneeId) ? null : payload.AssigneeId;
 
-                if (payload.Points.HasValue)
+                // an item without an estimate stays without one; its dialog offers
+                // no estimate input, so a payload never carries one for it
+                if (payload.Points.HasValue && item.Points.HasValue)
                 {
                     item.Points = Math.Max(0, payload.Points.Value);
                 }

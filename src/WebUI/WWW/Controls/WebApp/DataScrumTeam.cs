@@ -54,6 +54,27 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                 ColorCompleted = _ => new PropertyColorBackground(TypeColorBackground.Success)
             }
                 .DataService<MonkeyIslandScrumTeam>()";
+
+            Stage.AddProperty
+            (
+                "Unit",
+                @"Every member carries a `unit` (`RestApiScrumTeamMember.Unit`) that says what `Points` and `Completed` count: `RestApiScrumEstimate.Points`, the default, or `RestApiScrumEstimate.Items`. The endpoint sets it by the same rule as the sprint overview - points as soon as one item of the sprint carries an estimate, items otherwise (`RestApiScrumEstimate.UnitOf` over the items of the sprint). When every member is counted in items, the badges and the modal table show numbers of items and the total chip and the tooltips say items instead of points, as in the crew below, which took on the chores of a sprint without estimates.",
+                @"The control shows items only when every member says so; a mixed answer is shown in points, because a total of points and items would add up nothing.",
+                @"
+                new RestApiScrumTeamMember
+                {
+                    Id = ""guybrush"",
+                    Name = ""Guybrush Threepwood"",
+                    Points = 2,     // two chores
+                    Completed = 1,  // one of them done
+                    Unit = RestApiScrumEstimate.Items
+                };
+
+                new ControlDataScrumTeam(""monkeyIslandTeamItems"")
+                    .DataService<MonkeyIslandScrumTeamItems>();",
+                new ControlDataScrumTeam("monkeyIslandTeamItems")
+                    .DataService<MonkeyIslandScrumTeamItems>()
+            );
         }
     }
 }

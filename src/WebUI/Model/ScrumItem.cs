@@ -39,9 +39,12 @@ namespace WebExpress.Tutorial.WebUI.Model
         public string Priority { get; set; }
 
         /// <summary>
-        /// Gets or sets the story points.
+        /// Gets or sets the story points, or <see langword="null"/> when the item
+        /// carries no estimate at all (its type is not estimated). <c>null</c> is
+        /// not <c>0</c>: zero is an estimate, null is none, and a sprint or backlog
+        /// section none of whose items carries an estimate counts its items instead.
         /// </summary>
-        public int Points { get; set; }
+        public int? Points { get; set; }
 
         /// <summary>
         /// Gets or sets the sprint identifier.
