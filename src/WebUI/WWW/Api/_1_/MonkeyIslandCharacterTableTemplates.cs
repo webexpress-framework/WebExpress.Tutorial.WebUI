@@ -426,6 +426,36 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
     }
 
     /// <summary>
+    /// Demonstrates the "check" column template of the REST table.
+    /// </summary>
+    [Title("Monkey Island characters")]
+    public sealed class MonkeyIslandCharacterTableCheck : MonkeyIslandCharacterTableTemplateBase
+    {
+        private static readonly bool[] _values = [true, false, true, false, false];
+
+        /// <summary>
+        /// Gets the label of the template column.
+        /// </summary>
+        protected override string ValueColumnLabel => "Pirate";
+
+        /// <summary>
+        /// Creates the column template the endpoint demonstrates.
+        /// </summary>
+        /// <param name="request">The request that provides the operational context.</param>
+        /// <returns>The template of the value column.</returns>
+        protected override IRestApiTableColumnTemplate CreateTemplate(IRequest request) =>
+            new RestApiTableColumnTemplateCheck();
+
+        /// <summary>
+        /// Supplies the demo value of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell content.</returns>
+        protected override string CreateCellContent(Character character, int index) => _values[index % _values.Length].ToString();
+    }
+
+    /// <summary>
     /// Demonstrates the "status" column template of the REST table.
     /// </summary>
     [Title("Monkey Island characters")]
