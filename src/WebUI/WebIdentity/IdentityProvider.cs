@@ -25,6 +25,35 @@ namespace WebExpress.Tutorial.WebUI.WebIdentity
             policyNames: [typeof(SystemAccessPolicy).FullName]
         );
 
+        // the password of the development administrator; the password change dialog of the
+        // tutorial replaces it until the next start, so the documented one comes back then
+        private static volatile string _administratorPassword = DefaultPassword;
+
+        /// <summary>
+        /// The documented password of the development administrator.
+        /// </summary>
+        public const string DefaultPassword = "password";
+
+        /// <summary>
+        /// Gets the name of the development administrator, the one account of the tutorial
+        /// that signs in with a password.
+        /// </summary>
+        public static string AdministratorName => _administrator.Name;
+
+        /// <summary>
+        /// Tells whether a password is the current one of the development administrator.
+        /// </summary>
+        /// <param name="password">The password to check.</param>
+        /// <returns>True when it is the administrator's password.</returns>
+        public static bool IsAdministratorPassword(string password) => password == _administratorPassword;
+
+        /// <summary>
+        /// Replaces the password of the development administrator until the next start, which
+        /// is what the password change dialog of the tutorial stores.
+        /// </summary>
+        /// <param name="password">The new password.</param>
+        public static void SetAdministratorPassword(string password) => _administratorPassword = password;
+
         /// <summary>
         /// Keeps the demonstration administrator visible without granting its policies to editable example characters.
         /// </summary>
@@ -47,11 +76,11 @@ namespace WebExpress.Tutorial.WebUI.WebIdentity
         /// Verifies the documented development credentials before issuing an identity with system access.
         /// </summary>
         /// <param name="username">The submitted name of the tutorial's development account.</param>
-        /// <param name="password">The submitted demonstration password, which must match exactly.</param>
+        /// <param name="password">The submitted password, which must match the current one exactly.</param>
         /// <returns>The administrator for the documented credentials, or null for every other combination.</returns>
         public override IIdentity Authenticate(string username, string password)
         {
-            return string.Equals(username, "admin", StringComparison.OrdinalIgnoreCase) && password == "password"
+            return string.Equals(username, "admin", StringComparison.OrdinalIgnoreCase) && IsAdministratorPassword(password)
                 ? _administrator
                 : null;
         }

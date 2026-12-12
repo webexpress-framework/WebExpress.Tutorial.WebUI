@@ -140,6 +140,8 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlTooltip` | Short hint shown on hover or focus. |
 | `ControlModalForm` | Modal dialog hosting a form. |
 | `ControlModalLogin` | Modal dialog framing the login control, so signing in happens on top of the current page. |
+| `ControlPasswordChange` | Form in which a signed-in user replaces their password: current, new and repeated password, posted as JSON. |
+| `ControlModalPasswordChange` | Modal dialog framing the password change control, so the password is changed on top of the current page. |
 | `ControlToast` | Transient toast notification. |
 
 ## WebApp controls (REST-backed)
@@ -173,6 +175,8 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlAdvancedSearch` | Advanced search built on the WQL prompt. |
 | `ControlDataLogin` | Sign-in form that submits credentials via REST. |
 | `ControlDataModalLogin` | Login dialog framing the REST sign-in form, so signing in happens on top of the current page. |
+| `ControlDataPasswordChange` | Password change form that posts through a data service to a `RestApiPasswordChange` endpoint. |
+| `ControlDataModalPasswordChange` | Password change dialog framing the REST-backed form. |
 | `ControlDataComment` | Comment thread loaded from a REST endpoint. |
 | `ControlDataWatcher` | Avatar group of an object's watchers, with live add/remove. |
 | `ControlDataAssignment` | The person responsible for an object as one row, rendered on the server; assign to me, unassign and assign to someone else are stored via REST and redraw the row without reloading the page. |
