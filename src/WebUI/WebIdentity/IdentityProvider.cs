@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using WebExpress.Tutorial.WebUI.Model;
 using WebExpress.Tutorial.WebUI.WWW.Api._1_;
 using WebExpress.WebCore;
@@ -28,6 +29,7 @@ namespace WebExpress.Tutorial.WebUI.WebIdentity
         // the password of the development administrator; the password change dialog of the
         // tutorial replaces it until the next start, so the documented one comes back then
         private static volatile string _administratorPassword = DefaultPassword;
+        private static readonly Lock _administratorPasswordLock = new();
 
         /// <summary>
         /// The documented password of the development administrator.
@@ -49,10 +51,30 @@ namespace WebExpress.Tutorial.WebUI.WebIdentity
 
         /// <summary>
         /// Replaces the password of the development administrator until the next start, which
-        /// is what the password change dialog of the tutorial stores.
+        /// is what the password change dialog of the tutorial stores - but only while it is
+        /// still the one the caller confirmed.
         /// </summary>
-        /// <param name="password">The new password.</param>
-        public static void SetAdministratorPassword(string password) => _administratorPassword = password;
+        /// <remarks>
+        /// Confirming and storing are one step: two changes sent at once could otherwise both
+        /// confirm the same password, both report success and leave only the later one in force.
+        /// </remarks>
+        /// <param name="currentPassword">The password the caller confirmed as the current one.</param>
+        /// <param name="newPassword">The new password.</param>
+        /// <returns>True when it was replaced; false when it had changed in the meantime.</returns>
+        public static bool ReplaceAdministratorPassword(string currentPassword, string newPassword)
+        {
+            lock (_administratorPasswordLock)
+            {
+                if (_administratorPassword != currentPassword)
+                {
+                    return false;
+                }
+
+                _administratorPassword = newPassword;
+
+                return true;
+            }
+        }
 
         /// <summary>
         /// Keeps the demonstration administrator visible without granting its policies to editable example characters.

@@ -47,18 +47,17 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         }
 
         /// <summary>
-        /// Replaces the administrator's password until the next start.
+        /// Replaces the administrator's password until the next start, provided it is still the
+        /// one confirmed: a change made in between is not overwritten but refused.
         /// </summary>
         /// <param name="request">The request.</param>
         /// <param name="account">The administrator's name.</param>
         /// <param name="currentPassword">The confirmed current password.</param>
         /// <param name="newPassword">The new password.</param>
-        /// <returns>Always true.</returns>
+        /// <returns>True when it was replaced; false when it had changed in the meantime.</returns>
         protected override bool StorePassword(IRequest request, string account, string currentPassword, string newPassword)
         {
-            IdentityProvider.SetAdministratorPassword(newPassword);
-
-            return true;
+            return IdentityProvider.ReplaceAdministratorPassword(currentPassword, newPassword);
         }
     }
 }
