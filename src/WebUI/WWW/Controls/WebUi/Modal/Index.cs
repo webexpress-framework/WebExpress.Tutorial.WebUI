@@ -59,7 +59,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi.Modal
                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
                     PrimaryAction = _ => new ActionModal("myModal")
                 },
-                new ControlModal("myModal") { Header = _ => "My modal" }
+                new ControlModal("myModal") { Header = _ => "My modal", Icon = _ => new IconCircleInfo() }
                     .Add(_content)
             ];
 
@@ -71,7 +71,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi.Modal
                 BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
                 PrimaryAction = _ => new ActionModal(""myModal"")
             },
-            new ControlModal(""myModal"") { Header = _ => ""My modal"" }
+            new ControlModal(""myModal"") { Header = _ => ""My modal"", Icon = _ => new IconCircleInfo() }
                 .Add(new ControlText() { Text = _ => ""I'm sure that in 1985...""} )";
 
             Stage.AddProperty
@@ -89,6 +89,95 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi.Modal
                  new ControlModal("myModalHeader")
                  {
                      Header = _ => "Header"
+                 }.Add(_content)
+            );
+
+            Stage.AddProperty
+            (
+                "Icon",
+                 @"The optional icon is shown in front of the header text. It marks the kind of dialog at a glance - a notice, a warning, a record type - without lengthening the title. It is decoration only and hidden from assistive technology, so the header text alone has to name the dialog. Without an icon the header shows the text only.",
+                 "Icon = _ => new IconTriangleExclamation()",
+                 new ControlButton()
+                 {
+                     Text = _ => "Without icon",
+                     Icon = _ => new IconPenToSquare(),
+                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                     PrimaryAction = _ => new ActionModal("myModalNoIcon")
+                 },
+                 new ControlModal("myModalNoIcon")
+                 {
+                     Header = _ => "Without icon"
+                 }.Add(_content),
+                 new ControlButton()
+                 {
+                     Text = _ => "With icon",
+                     Icon = _ => new IconPenToSquare(),
+                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                     PrimaryAction = _ => new ActionModal("myModalIcon")
+                 },
+                 new ControlModal("myModalIcon")
+                 {
+                     Header = _ => "With icon",
+                     Icon = _ => new IconTriangleExclamation()
+                 }.Add(_content)
+            );
+
+            Stage.AddProperty
+            (
+                "Badge",
+                 @"The optional badge follows the header text and states something about what the dialog shows - a state, a count, a short verdict. Unlike the icon it is text and becomes part of the dialog's accessible name. `BadgeColor` sets its fill (a system color or a user-defined one); without it the badge takes the neutral secondary fill.",
+                 "Badge = _ => \"Draft\", BadgeColor = _ => new PropertyColorBackgroundBadge(TypeColorBackgroundBadge.Warning)",
+                 new ControlButton()
+                 {
+                     Text = _ => "Default color",
+                     Icon = _ => new IconPenToSquare(),
+                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                     PrimaryAction = _ => new ActionModal("myModalBadge")
+                 },
+                 new ControlModal("myModalBadge")
+                 {
+                     Header = _ => "Default color",
+                     Badge = _ => "Draft"
+                 }.Add(_content),
+                 new ControlButton()
+                 {
+                     Text = _ => "System color",
+                     Icon = _ => new IconPenToSquare(),
+                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                     PrimaryAction = _ => new ActionModal("myModalBadgeSystem")
+                 },
+                 new ControlModal("myModalBadgeSystem")
+                 {
+                     Header = _ => "System color",
+                     Badge = _ => "Draft",
+                     BadgeColor = _ => new PropertyColorBackgroundBadge(TypeColorBackgroundBadge.Warning)
+                 }.Add(_content),
+                 new ControlButton()
+                 {
+                     Text = _ => "User color",
+                     Icon = _ => new IconPenToSquare(),
+                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                     PrimaryAction = _ => new ActionModal("myModalBadgeUser")
+                 },
+                 new ControlModal("myModalBadgeUser")
+                 {
+                     Header = _ => "User color",
+                     Badge = _ => "Draft",
+                     BadgeColor = _ => new PropertyColorBackgroundBadge("gold")
+                 }.Add(_content),
+                 new ControlButton()
+                 {
+                     Text = _ => "With icon",
+                     Icon = _ => new IconPenToSquare(),
+                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                     PrimaryAction = _ => new ActionModal("myModalBadgeIcon")
+                 },
+                 new ControlModal("myModalBadgeIcon")
+                 {
+                     Header = _ => "With icon",
+                     Icon = _ => new IconCircleInfo(),
+                     Badge = _ => "3 open",
+                     BadgeColor = _ => new PropertyColorBackgroundBadge(TypeColorBackgroundBadge.Danger)
                  }.Add(_content)
             );
 
