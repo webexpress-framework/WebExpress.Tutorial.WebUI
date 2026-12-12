@@ -141,3 +141,7 @@ landing.reference.footer.list.3=- [Imprint](https://webexpress-framework.github.
 landing.reference.footer.text.5=© 2026 WebExpress contributors. MIT licensed. Rebuilt with WebExpress controls and fragments.
 landing.reference.skip=Skip to content
 assignment.refused.lechuck=Käpt’n LeChuck nimmt keine Befehle von Landratten an. Wähle ein anderes Crewmitglied.
+elevation.leaderboard.name=Bestenliste zurücksetzen
+elevation.leaderboard.description=Löscht die Punkte aller Beleidigungsfechtkämpfe.
+elevation.scuttle.name=Schiff versenken
+elevation.scuttle.description=Versenkt das Schiff endgültig; es kann nicht wieder gehoben werden.

@@ -143,3 +143,7 @@ landing.reference.footer.list.3=- [Imprint](https://webexpress-framework.github.
 landing.reference.footer.text.5=© 2026 WebExpress contributors. MIT licensed. Rebuilt with WebExpress controls and fragments.
 landing.reference.skip=Skip to content
 assignment.refused.lechuck=Captain LeChuck takes no orders from a landlubber. Pick another crew member.
+elevation.leaderboard.name=Reset the leaderboard
+elevation.leaderboard.description=Clears the scores of every insult sword fight.
+elevation.scuttle.name=Scuttle a ship
+elevation.scuttle.description=Sinks the ship for good; it cannot be raised again.
