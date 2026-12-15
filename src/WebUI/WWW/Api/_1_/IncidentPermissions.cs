@@ -20,6 +20,9 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         private static readonly object _syncRoot = new();
         private static readonly List<RestApiPermissionItem> _store =
         [
+            // the owner holds the incident whatever the grants say: the row is the resource's
+            // own, shown locked - neither changed nor revoked through the surface
+            new() { GroupId = "owner",             GroupName = "Elaine Marley",     PolicyId = "class_admin_policy", PolicyName = "class_admin_policy", Locked = true, Badge = "Owner" },
             new() { GroupId = "it-support",        GroupName = "IT Support",        PolicyId = "class_edit_policy",  PolicyName = "class_edit_policy" },
             new() { GroupId = "it-support",        GroupName = "IT Support",        PolicyId = "class_view_policy",  PolicyName = "class_view_policy" },
             new() { GroupId = "service-desk",      GroupName = "Service Desk",      PolicyId = "class_view_policy",  PolicyName = "class_view_policy" },
@@ -114,7 +117,9 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
             GroupId = source.GroupId,
             GroupName = source.GroupName,
             PolicyId = source.PolicyId,
-            PolicyName = source.PolicyName
+            PolicyName = source.PolicyName,
+            Locked = source.Locked,
+            Badge = source.Badge
         };
     }
 }

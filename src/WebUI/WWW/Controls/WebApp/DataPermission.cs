@@ -141,6 +141,24 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
 
             Stage.AddProperty
             (
+                "Locked",
+                @"An assignment the resource holds itself - the rights of its owner, say - is answered with `Locked = true`. The surface shows its row like every other, but its chips are read-only and its options menu offers nothing to revoke; the endpoint refuses a change or a revocation of it with 409. A `Badge` names the role of a row beside its name; the first row of the incident is such an owner row, badged *Owner*.",
+                @"new RestApiPermissionItem
+                {
+                    GroupId = ""owner"",
+                    GroupName = ""Elaine Marley"",
+                    PolicyId = ""class_admin_policy"",
+                    Locked = true,
+                    Badge = ""Owner""
+                }",
+                new ControlDataPermission()
+                    .DataService<IncidentPermissions>()
+                    .GroupsService<IncidentPermissionGroups>()
+                    .PoliciesService<IncidentPermissionPolicies>()
+            );
+
+            Stage.AddProperty
+            (
                 "PageSize",
                 @"The page size determines how many groups are shown per page; the pagination control below the table navigates them.",
                 "PageSize = _ => 2",
