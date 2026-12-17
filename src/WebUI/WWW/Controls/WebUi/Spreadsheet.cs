@@ -34,6 +34,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
         public Spreadsheet(IPageContext pageContext, IComponentHub componentHub)
         {
             var budget = componentHub.SitemapManager.GetUri<SpreadsheetBudget>(pageContext.ApplicationContext);
+            var budgetExcel = componentHub.SitemapManager.GetUri<SpreadsheetBudgetExport>(pageContext.ApplicationContext);
 
             Stage.Description = @"The `Spreadsheet` control brings a spreadsheet in the manner of Excel, Google Sheets and LibreOffice Calc into WebExpress applications: workbooks with several sheets, cells with text, numbers, dates, truth values, formulas and custom types, number and date formats, fonts, colors, borders and merged cells, the clipboard formats of the common spreadsheets, undo and redo, and real-time collaboration. It is operated with the mouse, by touch and completely by keyboard, and it renders only what is visible, so sheets with hundreds of thousands of rows stay fluent. The steps below build up its use one feature at a time.";
 
@@ -284,6 +285,43 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     Workbook = _ => SpreadsheetSamples.Sales(),
                     UserName = _ => "Guybrush",
                     GridHeight = _ => "12rem"
+                }
+            );
+
+            Stage.AddProperty
+            (
+                "Step 10: Download as Excel",
+                "A workbook leaves the browser as an Excel file through `XlsxWorkbook.FromSpreadsheet` of WebUI: it converts a `SpreadsheetWorkbook` with its values, formulas, number formats, fonts, colors, borders, merged cells, frozen panes, column widths, row heights, hidden rows and columns, comments and named ranges, and `ToResponse` returns the file as a download. The workbook is written with nothing but .NET - no Office on the server, no further package. The button below downloads the budget of step 2 as it was last saved: change a cell there, wait for the autosave and download again. For files built from scratch, `XlsxWorkbook` itself adds tables, charts, pictures, conditional formats, data validation, print settings and protection.",
+                @"
+                // a resource that answers with the workbook as an Excel file
+                public sealed class SpreadsheetBudgetExport : IResource
+                {
+                    public IResponse Process(IRequest request)
+                    {
+                        var workbook = XlsxWorkbook.FromSpreadsheet(SpreadsheetBudget.Current());
+                        workbook.Properties.Title = ""Budget"";
+
+                        return workbook.ToResponse(""budget"");
+                    }
+
+                    public void Dispose()
+                    {
+                    }
+                }
+
+                // the link that downloads it
+                new ControlButtonLink()
+                {
+                    Text = _ => ""Download as Excel"",
+                    Icon = _ => new IconDownload(),
+                    Uri = _ => componentHub.SitemapManager.GetUri<SpreadsheetBudgetExport>(applicationContext)
+                };",
+                new ControlButtonLink("spreadsheet-excel")
+                {
+                    Text = _ => "Download as Excel",
+                    Icon = _ => new IconDownload(),
+                    BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
+                    Uri = _ => budgetExcel
                 }
             );
         }

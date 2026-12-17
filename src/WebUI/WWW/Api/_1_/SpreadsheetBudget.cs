@@ -44,6 +44,21 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         }
 
         /// <summary>
+        /// Returns a copy of the budget as it was last saved, so that other endpoints - such as
+        /// the Excel download - serve what the user sees in the spreadsheet.
+        /// </summary>
+        /// <returns>The workbook.</returns>
+        internal static SpreadsheetWorkbook Current()
+        {
+            lock (_sync)
+            {
+                _workbook ??= SpreadsheetSamples.Budget().ToJson();
+
+                return SpreadsheetWorkbook.Parse(_workbook);
+            }
+        }
+
+        /// <summary>
         /// Stores the workbook the spreadsheet sends.
         /// </summary>
         /// <param name="request">The current request carrying the workbook as JSON.</param>
