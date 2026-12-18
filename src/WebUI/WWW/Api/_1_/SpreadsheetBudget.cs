@@ -59,6 +59,21 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         }
 
         /// <summary>
+        /// Replaces the budget with a workbook read on the server, such as one taken from an
+        /// uploaded Excel file, so that the spreadsheet and the download show it from now on.
+        /// </summary>
+        /// <param name="workbook">The workbook.</param>
+        internal static void Replace(SpreadsheetWorkbook workbook)
+        {
+            var json = workbook.ToJson();
+
+            lock (_sync)
+            {
+                _workbook = json;
+            }
+        }
+
+        /// <summary>
         /// Stores the workbook the spreadsheet sends.
         /// </summary>
         /// <param name="request">The current request carrying the workbook as JSON.</param>

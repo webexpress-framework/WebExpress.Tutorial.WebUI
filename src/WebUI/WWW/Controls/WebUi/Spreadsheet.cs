@@ -1,4 +1,6 @@
-﻿using WebExpress.Tutorial.WebUI.Model;
+﻿using System.IO;
+using System.Net;
+using WebExpress.Tutorial.WebUI.Model;
 using WebExpress.Tutorial.WebUI.WebFragment.ControlPage;
 using WebExpress.Tutorial.WebUI.WebPage;
 using WebExpress.Tutorial.WebUI.WebScope;
@@ -10,14 +12,16 @@ using WebExpress.WebCore.WebComponent;
 using WebExpress.WebCore.WebPage;
 using WebExpress.WebUI.WebControl;
 using WebExpress.WebUI.WebIcon;
+using WebExpress.WebUI.WebNotification;
 using WebExpress.WebUI.WebSpreadsheet;
+using WebExpress.WebUI.WebXlsx;
 
 namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
 {
     /// <summary>
     /// Represents the spreadsheet tutorial: a walk through creating a spreadsheet, loading and
     /// saving data, editing, formulas, custom functions, several sheets, undo and redo,
-    /// collaboration and the integration into an application.
+    /// collaboration, the integration into an application and the exchange with Excel.
     /// </summary>
     [WebIcon<IconTableCells>]
     [Title("Spreadsheet")]
@@ -322,6 +326,76 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
                     Icon = _ => new IconDownload(),
                     BackgroundColor = _ => new PropertyColorButton(TypeColorButton.Primary),
                     Uri = _ => budgetExcel
+                }
+            );
+
+            var upload = new ControlFormItemInputFile("spreadsheet-excel-file")
+            {
+                Label = _ => "Excel workbook",
+                Required = _ => true
+            };
+            upload.AddAcceptFile(".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            upload
+                .Validate(x =>
+                {
+                    // the reason tells the user what is wrong with the file; it holds no
+                    // markup, and the alert of the form encodes it anyway
+                    try
+                    {
+                        XlsxWorkbook.ReadSpreadsheet(x.Value.Data ?? []);
+                    }
+                    catch (InvalidDataException ex)
+                    {
+                        x.Add(true, ex.Message);
+                    }
+                })
+                .Process(x =>
+                {
+                    var workbook = XlsxWorkbook.ReadSpreadsheet(x.Value.Data);
+
+                    SpreadsheetBudget.Replace(workbook);
+
+                    componentHub
+                        .GetComponentManager<NotificationManager>()
+                        .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Read {WebUtility.HtmlEncode(x.Value.Name)}: {workbook.Sheets.Count} sheet(s).", durability: 5000);
+                });
+
+            Stage.AddProperty
+            (
+                "Step 11: Read an Excel file",
+                "The way back is `XlsxWorkbook.ReadSpreadsheet`: it reads an uploaded `.xlsx` file into a `SpreadsheetWorkbook` on the server, with values, formulas and their last results, number formats, fonts, colors, borders, alignment, merged cells, frozen panes, column widths, row heights, hidden rows, columns and sheets, links, lists, notes, comment threads and named ranges; charts, pictures, conditional formats, tables, filters, protection and print settings stay behind. Nothing of it runs in the browser - the control receives the workbook as JSON as always. An uploaded file is untrusted: the reader refuses encrypted files, the old `.xls` format and malformed XML, stops at 256 MB of unpacked data and a million cells, and passes the result through the same validation as a workbook the client posts. Download the budget in step 10, change it in Excel and upload it here: it replaces the budget of step 2 and appears in the spreadsheet below.",
+                @"
+                var upload = new ControlFormItemInputFile(""workbook"")
+                {
+                    Label = _ => ""Excel workbook"",
+                    Required = _ => true
+                };
+                upload.AddAcceptFile("".xlsx"");
+                upload
+                    .Validate(x =>
+                    {
+                        try
+                        {
+                            XlsxWorkbook.ReadSpreadsheet(x.Value.Data ?? []);
+                        }
+                        catch (InvalidDataException ex)
+                        {
+                            x.Add(true, ex.Message);
+                        }
+                    })
+                    .Process(x => SpreadsheetBudget.Replace(XlsxWorkbook.ReadSpreadsheet(x.Value.Data)));
+
+                new ControlForm()
+                    .Add(upload)
+                    .AddPrimaryButton(new ControlFormItemButtonSubmit());",
+                new ControlForm("spreadsheet-excel-form")
+                    .Add(upload)
+                    .AddPrimaryButton(new ControlFormItemButtonSubmit()),
+                new ControlSpreadsheet("spreadsheet-excel-view")
+                {
+                    LoadUri = _ => budget,
+                    ReadOnly = _ => true,
+                    GridHeight = _ => "14rem"
                 }
             );
         }
