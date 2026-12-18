@@ -24,6 +24,8 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
     ///   <item><c>heading</c> - alert heading text.</item>
     ///   <item><c>message</c> - alert body html.</item>
     ///   <item><c>durability</c> - lifetime in ms (-1 = indefinite).</item>
+    ///   <item><c>headingIcon</c> - optional icon in front of the heading, a symbolic name of the icon set.</item>
+    ///   <item><c>icon</c> - optional address of a picture shown beside the message.</item>
     ///   <item><c>scope</c> - <c>global</c> or <c>session</c>.</item>
     /// </list>
     /// </remarks>
@@ -80,6 +82,9 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                 int.TryParse(rawDurability, NumberStyles.Integer, CultureInfo.InvariantCulture, out durability);
             }
 
+            var headingIcon = Parameter("headingIcon");
+            var icon = Parameter("icon");
+
             var scope = Parameter("scope") ?? "global";
 
             // the demo is open to visitors who are not signed in, but a global notification with
@@ -95,8 +100,9 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                     message,
                     durability,
                     heading,
-                    icon: null,
-                    type: type
+                    icon: icon,
+                    type: type,
+                    headingIcon: headingIcon
                 );
             }
             else
@@ -107,8 +113,9 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                     message,
                     durability,
                     heading,
-                    icon: null,
-                    type: type
+                    icon: icon,
+                    type: type,
+                    headingIcon: headingIcon
                 );
             }
 

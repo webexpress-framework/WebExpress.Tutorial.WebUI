@@ -47,20 +47,27 @@ Manual scenarios:
 - **Page navigation** - trigger a long-lived notification, navigate to another tutorial page and back; the popup is replayed on reconnect.
 - **Offline reconnect** - briefly disable the network (DevTools), trigger a notification from a second window, re-enable the network; the popup is delivered as soon as the WebSocket reconnects.
 - **Dismiss** - closing the alert sends a dismiss message back to the server so it is no longer replayed.
-- **Client-only popups** - trigger any button in the second card; the alert appears only in the current browser tab and never reaches the server.";
+- **Client-only popups** - trigger any button in the second card; the alert appears only in the current browser tab and never reaches the server.
+
+A notification carries two optional icons. `HeadingIcon` is a symbol of the icon set (for example `triangle-exclamation`) drawn in front of the heading; it tells at a glance what kind of notification this is. `Icon` is the address of a picture beside the message, usually of who or what caused it. The buttons *Changed by someone* show both at once, the way an application reports that another person changed the record on screen.";
 
             var triggerUri = componentHub
                 .SitemapManager
                 .GetUri<PopupTrigger>(pageContext.ApplicationContext)?
                 .ToString() ?? "";
 
-            string Url(string type, string heading, string message, int durability, string scope)
+            // the picture of the examples that report who changed something
+            var avatar = pageContext.ApplicationContext.Route.Concat("assets/img/dex_zogbert.png").ToUri().ToString();
+
+            string Url(string type, string heading, string message, int durability, string scope, string headingIcon = null, string icon = null)
             {
                 return $"{triggerUri}?type={Uri.EscapeDataString(type)}"
                     + $"&heading={Uri.EscapeDataString(heading)}"
                     + $"&message={Uri.EscapeDataString(message)}"
                     + $"&durability={durability}"
-                    + $"&scope={scope}";
+                    + $"&scope={scope}"
+                    + (headingIcon is null ? "" : $"&headingIcon={Uri.EscapeDataString(headingIcon)}")
+                    + (icon is null ? "" : $"&icon={Uri.EscapeDataString(icon)}");
             }
 
             ControlButton TriggerButton(string label, TypeColorButton color, string url)
@@ -103,37 +110,43 @@ Manual scenarios:
                     (
                         "Info (5s, global)",
                         TypeColorButton.Info,
-                        Url("Info", "Heads up", "An informational popup that disappears after five seconds.", 5000, "global")
+                        Url("Info", "Heads up", "An informational popup that disappears after five seconds.", 5000, "global", "circle-info")
                     ),
                     TriggerButton
                     (
                         "Success (5s, global)",
                         TypeColorButton.Success,
-                        Url("Success", "Saved", "Your changes were persisted successfully.", 5000, "global")
+                        Url("Success", "Saved", "Your changes were persisted successfully.", 5000, "global", "circle-check")
                     ),
                     TriggerButton
                     (
                         "Warning (10s, global)",
                         TypeColorButton.Warning,
-                        Url("Warning", "Heads up", "A long running operation is about to start.", 10000, "global")
+                        Url("Warning", "Heads up", "A long running operation is about to start.", 10000, "global", "triangle-exclamation")
                     ),
                     TriggerButton
                     (
                         "Danger (persistent, global)",
                         TypeColorButton.Danger,
-                        Url("Danger", "Failure", "A critical error needs your attention.", -1, "global")
+                        Url("Danger", "Failure", "A critical error needs your attention.", -1, "global", "circle-exclamation")
                     ),
                     TriggerButton
                     (
                         "Session-scoped (8s)",
                         TypeColorButton.Primary,
-                        Url("Primary", "Just for you", "Visible only inside your current session.", 8000, "session")
+                        Url("Primary", "Just for you", "Visible only inside your current session.", 8000, "session", "user")
                     ),
                     TriggerButton
                     (
                         "Persistent (no auto-expire)",
                         TypeColorButton.Secondary,
-                        Url("Secondary", "Pinned", "Stays until you close it manually.", -1, "global")
+                        Url("Secondary", "Pinned", "Stays until you close it manually.", -1, "global", "thumbtack")
+                    ),
+                    TriggerButton
+                    (
+                        "Changed by someone (session)",
+                        TypeColorButton.Warning,
+                        Url("Warning", "Record updated!", "The record was changed by <strong>Dex Zogbert</strong>.", -1, "session", "triangle-exclamation", avatar)
                     )
                 ),
                 new ControlText
@@ -156,6 +169,9 @@ Manual scenarios:
                             type: "alert-info",
                             durability: 5000
                         )
+                        {
+                            HeadingIcon = "circle-info"
+                        }
                     ),
                     ClientPopupButton
                     (
@@ -168,6 +184,9 @@ Manual scenarios:
                             type: "alert-success",
                             durability: 3000
                         )
+                        {
+                            HeadingIcon = "circle-check"
+                        }
                     ),
                     ClientPopupButton
                     (
@@ -180,6 +199,9 @@ Manual scenarios:
                             type: "alert-warning",
                             durability: 8000
                         )
+                        {
+                            HeadingIcon = "triangle-exclamation"
+                        }
                     ),
                     ClientPopupButton
                     (
@@ -192,6 +214,25 @@ Manual scenarios:
                             type: "alert-danger",
                             durability: -1
                         )
+                        {
+                            HeadingIcon = "circle-exclamation"
+                        }
+                    ),
+                    ClientPopupButton
+                    (
+                        "Changed by someone (local)",
+                        TypeColorButton.Warning,
+                        new ActionPopup
+                        (
+                            heading: "Record updated!",
+                            message: "The record was changed by <strong>Dex Zogbert</strong>.",
+                            type: "alert-warning",
+                            durability: -1
+                        )
+                        {
+                            HeadingIcon = "triangle-exclamation",
+                            Icon = avatar
+                        }
                     )
                 )
             ];
@@ -206,7 +247,22 @@ Manual scenarios:
                 durability: 5000,
                 heading: ""Saved"",
                 icon: null,
-                type: TypeNotification.Success
+                type: TypeNotification.Success,
+                headingIcon: ""circle-check""
+            );
+
+            // headingIcon is a symbol of the icon set drawn in front of the
+            // heading; icon is the address of a picture beside the message:
+            NotificationManager.AddNotification
+            (
+                applicationContext,
+                request,
+                ""The record was changed by <strong>Dex Zogbert</strong>."",
+                durability: -1,
+                heading: ""Record updated!"",
+                icon: avatarUri,
+                type: TypeNotification.Warning,
+                headingIcon: ""triangle-exclamation""
             );
 
             // The PopupNotificationDispatcher picks the notification up and
@@ -226,11 +282,14 @@ Manual scenarios:
                     type: ""alert-success"",
                     durability: 4000
                 )
+                {
+                    HeadingIcon = ""circle-check""
+                }
             };
 
             // The action emits data-wx-primary-action=""popup"" plus the
             // data-wx-primary-heading / -message / -type / -durability
-            // attributes. The registered ""popup"" JavaScript action
+            // (and -heading-icon / -icon when set) attributes. The registered ""popup"" JavaScript action
             // synthesizes a notification payload and dispatches it locally
             // through MessageQueue.dispatchLocal, so the existing
             // PopupNotificationCtrl renders it without any HTTP call.";
