@@ -39,6 +39,18 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         protected abstract string CreateCellContent(Character character, int index);
 
         /// <summary>
+        /// Creates the cell of the template column for a character. A template that reads more
+        /// than a value - an address, a person - overrides it.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell.</returns>
+        protected virtual RestApiTableCell CreateCell(Character character, int index) => new()
+        {
+            Content = CreateCellContent(character, index)
+        };
+
+        /// <summary>
         /// Retrieves the collection of columns available for the specified
         /// REST API request: the character name and the templated value column.
         /// </summary>
@@ -101,10 +113,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                         {
                             Content = x.Name
                         },
-                        new RestApiTableCell()
-                        {
-                            Content = CreateCellContent(x, index)
-                        }
+                        CreateCell(x, index)
                     },
                     Image = (x.Icon is ImageIcon)
                         ? x.Icon.Uri.ToString()

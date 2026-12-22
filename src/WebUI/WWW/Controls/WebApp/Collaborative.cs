@@ -1,4 +1,3 @@
-using System.Net;
 using WebExpress.Tutorial.WebUI.Model;
 using WebExpress.Tutorial.WebUI.WebFragment.ControlPage;
 using WebExpress.Tutorial.WebUI.WebPage;
@@ -64,7 +63,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                             .Initialize(x => x.Value.Text = "collaborative demo")
                             .Process(x => componentHub
                                 .GetComponentManager<NotificationManager>()
-                                .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Subject: {WebUtility.HtmlEncode(x.Value.Text)}", durability: 5000)),
+                                .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Subject: {x.Value.Text}", durability: 5000)),
                         new ControlFormItemInputText("collaborative-notes")
                         {
                             Label = _ => "Notes",
@@ -107,7 +106,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                         .Initialize(x => x.Value.Text = ""collaborative demo"")
                         .Process(x => componentHub
                             .GetComponentManager<NotificationManager>()
-                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $""Subject: {WebUtility.HtmlEncode(x.Value.Text)}"", durability: 5000)),
+                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $""Subject: {x.Value.Text}"", durability: 5000)),
                     new ControlFormItemInputText(""collaborative-notes"")
                     {
                         Label = _ => ""Notes"",

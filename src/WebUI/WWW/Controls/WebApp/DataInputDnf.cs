@@ -1,4 +1,3 @@
-using System.Net;
 using WebExpress.Tutorial.WebUI.Model;
 using WebExpress.Tutorial.WebUI.WebFragment.ControlPage;
 using WebExpress.Tutorial.WebUI.WebPage;
@@ -53,7 +52,7 @@ A conjunction added later starts from the terms already received rather than emp
                         .DataService<MonkeyIslandLocationsSelection>()
                         .Process(x => componentHub
                             .GetComponentManager<NotificationManager>()
-                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Value: {WebUtility.HtmlEncode(x.Value.ToString())}", durability: 5000))
+                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Value: {x.Value.ToString()}", durability: 5000))
                 )
                 .AddPrimaryButton(new ControlFormItemButtonSubmit());
 
@@ -86,7 +85,7 @@ A conjunction added later starts from the terms already received rather than emp
                         .DataService<MonkeyIslandLocationsSelection>()
                         .Process(x => componentHub
                             .GetComponentManager<NotificationManager>()
-                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $""Value: {WebUtility.HtmlEncode(x.Value.ToString())}"", durability: 5000))
+                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $""Value: {x.Value.ToString()}"", durability: 5000))
                 )
                 .AddPrimaryButton(new ControlFormItemButtonSubmit());";
 

@@ -1,4 +1,3 @@
-using System.Net;
 using WebExpress.Tutorial.WebUI.Model;
 using WebExpress.Tutorial.WebUI.WebFragment.ControlPage;
 using WebExpress.Tutorial.WebUI.WebPage;
@@ -50,7 +49,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                         .DataService<MonkeyIslandLocationsSelection>()
                         .Process(x => componentHub
                             .GetComponentManager<NotificationManager>()
-                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Value: {WebUtility.HtmlEncode(x.Value.Text)}", durability: 5000))
+                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $"Value: {x.Value.Text}", durability: 5000))
                 )
                 .AddPrimaryButton(new ControlFormItemButtonSubmit());
 
@@ -81,7 +80,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp
                         .DataService<MonkeyIslandLocationsSelection>()
                         .Process(x => componentHub
                             .GetComponentManager<NotificationManager>()
-                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $""Value: {WebUtility.HtmlEncode(x.Value.Text)}"", durability: 5000))
+                            .AddNotification(pageContext.ApplicationContext, x.Context.Request, $""Value: {x.Value.Text}"", durability: 5000))
                 )
                 .AddPrimaryButton(new ControlFormItemButtonSubmit());";
 

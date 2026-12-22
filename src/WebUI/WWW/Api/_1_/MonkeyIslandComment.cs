@@ -372,7 +372,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                 Author = "guybrush",
                 Category = "question",
                 Labels = ["sword-master", "carla"],
-                Body = "<p>How do you defeat Carla, the Sword Master of Mêlée Island? She keeps countering my <em>insults</em>!</p>",
+                Body = "How do you defeat Carla, the Sword Master of Mêlée Island? She keeps countering my insults!",
                 When = "1990-10-15 09:42",
                 Likes = ["elaine"],
                 Reactions = new Dictionary<string, IEnumerable<string>>
@@ -392,7 +392,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                 Author = "elaine",
                 Category = "hint",
                 Labels = ["voodoo", "monkey-island"],
-                Body = "<p>Captain LeChuck is haunting the Caribbean again. The Voodoo Lady can tell you where to find the <strong>three trials</strong>.</p>",
+                Body = "Captain LeChuck is haunting the Caribbean again. The Voodoo Lady can tell you where to find the three trials.",
                 When = "1990-10-15 11:23",
                 Likes = ["guybrush"],
                 Reactions = new Dictionary<string, IEnumerable<string>>
@@ -407,7 +407,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                 Author = "stan",
                 Category = "decision",
                 Labels = ["ship", "shopping"],
-                Body = "<p>Have I got a <strong>ship</strong> for you! Today only - extended warranty included, free anchor, no questions asked!</p>",
+                Body = "Have I got a ship for you! Today only - extended warranty included, free anchor, no questions asked!",
                 When = "1990-10-15 13:05",
                 Likes = [],
                 Reactions = new Dictionary<string, IEnumerable<string>>
@@ -426,7 +426,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
                 Author = "voodoolady",
                 Category = "solution",
                 Labels = ["root-beer", "ghost"],
-                Body = "<p>Remember - only a flask of <em>root beer</em> can banish the ghost pirate LeChuck. Brew it well.</p>",
+                Body = "Remember - only a flask of root beer can banish the ghost pirate LeChuck. Brew it well.",
                 When = "1990-10-15 18:30",
                 Likes = ["guybrush", "elaine"],
                 Reactions = new Dictionary<string, IEnumerable<string>>

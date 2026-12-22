@@ -7,6 +7,7 @@ using WebExpress.WebCore.WebMessage;
 using WebExpress.WebCore.WebSitemap;
 using WebExpress.WebCore.WebUri;
 using WebExpress.WebUI.WebControl;
+using WebExpress.WebUI.WebIcon;
 
 namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
 {
@@ -654,5 +655,189 @@ namespace WebExpress.Tutorial.WebUI.WWW.Api._1_
         /// <param name="index">The zero-based row index, used to rotate demo values.</param>
         /// <returns>The cell content.</returns>
         protected override string CreateCellContent(Character character, int index) => _values[index % _values.Length];
+    }
+
+    /// <summary>
+    /// Demonstrates the "datetime" column template of the REST table.
+    /// </summary>
+    [Title("Monkey Island characters")]
+    public sealed class MonkeyIslandCharacterTableDateTime : MonkeyIslandCharacterTableTemplateBase
+    {
+        private static readonly string[] _values = ["1990-10-15T09:42:10Z", "1991-12-01T18:30:00Z", "1997-10-31T23:15:30Z", "2022-09-19T12:05:45Z"];
+
+        /// <summary>
+        /// Gets the label of the template column.
+        /// </summary>
+        protected override string ValueColumnLabel => "Last seen";
+
+        /// <summary>
+        /// Creates the column template the endpoint demonstrates.
+        /// </summary>
+        /// <param name="request">The request that provides the operational context.</param>
+        /// <returns>The template of the value column.</returns>
+        protected override IRestApiTableColumnTemplate CreateTemplate(IRequest request) =>
+            new RestApiTableColumnTemplateDateTime() { Seconds = true };
+
+        /// <summary>
+        /// Supplies the demo value of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell content.</returns>
+        protected override string CreateCellContent(Character character, int index) => _values[index % _values.Length];
+    }
+
+    /// <summary>
+    /// Demonstrates the "code" column template of the REST table.
+    /// </summary>
+    [Title("Monkey Island characters")]
+    public sealed class MonkeyIslandCharacterTableCode : MonkeyIslandCharacterTableTemplateBase
+    {
+        private static readonly string[] _values = ["SCUMM-1990", "<insult> && <retort>", "name ~ \"LeChuck\"", "root-beer != grog"];
+
+        /// <summary>
+        /// Gets the label of the template column.
+        /// </summary>
+        protected override string ValueColumnLabel => "Insult";
+
+        /// <summary>
+        /// Creates the column template the endpoint demonstrates.
+        /// </summary>
+        /// <param name="request">The request that provides the operational context.</param>
+        /// <returns>The template of the value column.</returns>
+        protected override IRestApiTableColumnTemplate CreateTemplate(IRequest request) =>
+            new RestApiTableColumnTemplateCode();
+
+        /// <summary>
+        /// Supplies the demo value of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell content.</returns>
+        protected override string CreateCellContent(Character character, int index) => _values[index % _values.Length];
+    }
+
+    /// <summary>
+    /// Demonstrates the "link" column template of the REST table.
+    /// </summary>
+    [Title("Monkey Island characters")]
+    public sealed class MonkeyIslandCharacterTableLink : MonkeyIslandCharacterTableTemplateBase
+    {
+        private static readonly string[] _values = ["Mêlée Island", "Monkey Island", "Scabb Island", "Phatt Island"];
+
+        /// <summary>
+        /// Gets the label of the template column.
+        /// </summary>
+        protected override string ValueColumnLabel => "Home";
+
+        /// <summary>
+        /// Creates the column template the endpoint demonstrates.
+        /// </summary>
+        /// <param name="request">The request that provides the operational context.</param>
+        /// <returns>The template of the value column.</returns>
+        protected override IRestApiTableColumnTemplate CreateTemplate(IRequest request) =>
+            new RestApiTableColumnTemplateLink();
+
+        /// <summary>
+        /// Supplies the demo value of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell content.</returns>
+        protected override string CreateCellContent(Character character, int index) => _values[index % _values.Length];
+
+        /// <summary>
+        /// Creates the cell of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell.</returns>
+        protected override RestApiTableCell CreateCell(Character character, int index) => new()
+        {
+            Content = CreateCellContent(character, index),
+            Uri = "https://example.com/" + System.Uri.EscapeDataString(CreateCellContent(character, index))
+        };
+    }
+
+    /// <summary>
+    /// Demonstrates the "chip" column template of the REST table.
+    /// </summary>
+    [Title("Monkey Island characters")]
+    public sealed class MonkeyIslandCharacterTableChip : MonkeyIslandCharacterTableTemplateBase
+    {
+        private static readonly string[] _values = ["pirate", "governor;pirate", "ghost", "salesman"];
+
+        /// <summary>
+        /// Gets the label of the template column.
+        /// </summary>
+        protected override string ValueColumnLabel => "Role";
+
+        /// <summary>
+        /// Creates the column template the endpoint demonstrates.
+        /// </summary>
+        /// <param name="request">The request that provides the operational context.</param>
+        /// <returns>The template of the value column.</returns>
+        protected override IRestApiTableColumnTemplate CreateTemplate(IRequest request) =>
+            new RestApiTableColumnTemplateChip()
+            {
+                Items =
+                [
+                    new RestApiTableColumnTemplateItem() { Id = "pirate", Text = "Pirate", Color = "primary" },
+                    new RestApiTableColumnTemplateItem() { Id = "governor", Text = "Governor", Color = "success" },
+                    new RestApiTableColumnTemplateItem() { Id = "ghost", Text = "Ghost", Color = "#7c3aed" }
+                ]
+            };
+
+        /// <summary>
+        /// Supplies the demo value of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell content.</returns>
+        protected override string CreateCellContent(Character character, int index) => _values[index % _values.Length];
+    }
+
+    /// <summary>
+    /// Demonstrates the "avatar" column template of the REST table.
+    /// </summary>
+    [Title("Monkey Island characters")]
+    public sealed class MonkeyIslandCharacterTableAvatar : MonkeyIslandCharacterTableTemplateBase
+    {
+        /// <summary>
+        /// Gets the label of the template column.
+        /// </summary>
+        protected override string ValueColumnLabel => "Character";
+
+        /// <summary>
+        /// Creates the column template the endpoint demonstrates.
+        /// </summary>
+        /// <param name="request">The request that provides the operational context.</param>
+        /// <returns>The template of the value column.</returns>
+        protected override IRestApiTableColumnTemplate CreateTemplate(IRequest request) =>
+            new RestApiTableColumnTemplateAvatar();
+
+        /// <summary>
+        /// Supplies the demo value of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell content.</returns>
+        protected override string CreateCellContent(Character character, int index) => character.Name;
+
+        /// <summary>
+        /// Creates the cell of the template column for a character.
+        /// </summary>
+        /// <param name="character">The character of the row.</param>
+        /// <param name="index">The zero-based row index, used to rotate demo values.</param>
+        /// <returns>The cell.</returns>
+        protected override RestApiTableCell CreateCell(Character character, int index) => new()
+        {
+            Content = new RestApiTableCellPerson()
+            {
+                Text = character.Name,
+                // every other character has no picture and is shown with initials
+                Image = index % 2 == 0 ? (character.Icon as ImageIcon)?.Uri?.ToString() : null
+            }
+        };
     }
 }

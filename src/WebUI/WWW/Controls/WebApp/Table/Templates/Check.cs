@@ -35,7 +35,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebApp.Table.Templates
         /// </param>
         public Check(IPageContext pageContext, ISitemapManager sitemapManager)
         {
-            Stage.Description = @"The `Check` template shows a boolean cell of a REST table column as a check mark: a true value (`True`, `true` or `1`) shows the mark, any other value leaves the cell empty. The endpoint declares the template on the column and may pass `bool.ToString()` as the cell content. The template is read-only.";
+            Stage.Description = @"The `Check` template shows a boolean cell of a REST table column as a check mark: a true value (`True`, `true` or `1`) shows the mark, any other value leaves the cell empty. The endpoint declares the template on the column and may pass `bool.ToString()` as the cell content. `Icon` replaces the mark by another icon and `Label` names what a set mark means, as tooltip and for screen readers. The template is read-only.";
 
             Stage.Controls =
             [
