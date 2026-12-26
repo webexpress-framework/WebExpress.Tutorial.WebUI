@@ -29,7 +29,7 @@ namespace WebExpress.Tutorial.WebUI.WWW.Controls.WebUi
         /// <param name="sitemapManager">The sitemap manager for managing site navigation.</param>  
         public FileList(IPageContext pageContext, ISitemapManager sitemapManager)
         {
-            Stage.Description = @"The `FileList` control is used to display files in a clear, structured list format. Each file is presented along with its relevant matadata.";
+            Stage.Description = @"The `FileList` control is used to display files in a clear, structured list format. Each file is presented along with its relevant metadata. An entry with a `Uri` opens the file preview when it is clicked, see *File Preview*.";
 
             Stage.Control = new ControlFileList()
             {

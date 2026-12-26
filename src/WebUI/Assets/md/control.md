@@ -89,6 +89,7 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlTable` | Sortable, templated data table. |
 | `ControlList` | Vertical list of items. |
 | `ControlFileList` | List of files with icons and metadata. Files that share a name are folded into one row that unfolds to its earlier versions, and a host may take over the description column to offer an inline editor there. |
+| File preview | Dialog that shows the pictures, PDF, Word, PowerPoint, Excel and CSV files of a text or a file list and pages through them. No control of its own: a link to a file opens it. |
 | `ControlTile` | Grid of tile cards, each laid out as kicker, title, body and footer. |
 | `ControlKanban` | Drag-and-drop kanban board. |
 | `ControlDashboard` | Configurable widget dashboard. |
