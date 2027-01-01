@@ -139,6 +139,7 @@ The tables below summarize the available controls and what each one is for. Pick
 | `ControlAvatarDropdown` | Avatar with an attached dropdown menu. |
 | `ControlPopover` | Click/hover overlay with a title and rich content. |
 | `ControlTooltip` | Short hint shown on hover or focus. |
+| `ControlAttention` | Rings that run outwards from another control to draw the eye to it. |
 | `ControlModalForm` | Modal dialog hosting a form. |
 | `ControlModalLogin` | Modal dialog framing the login control, so signing in happens on top of the current page. |
 | `ControlPasswordChange` | Form in which a signed-in user replaces their password: current, new and repeated password, posted as JSON. |
